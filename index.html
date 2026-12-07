@@ -127,7 +127,6 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .it{display:block;font-size:11px;line-height:1.3;font-weight:400;overflow-wrap:anywhere}
 .it u{text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums;margin-right:4px;white-space:nowrap}
 .it small{display:block;font-size:10.5px;opacity:.8}
-.it small.mnu{font-style:italic}
 .it.pend{font-style:italic}
 .it em{font-style:normal;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-500);margin-left:6px}
 .ev.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
@@ -231,12 +230,272 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .who button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
 @media (max-width:560px){.who{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.who::-webkit-scrollbar{display:none}.who>b{flex:none}}
 @media print{.who{display:none!important}}
+
+/* views added Nov 2026: This week, Open dates, Checks */
+.seg{flex-wrap:wrap;border-radius:22px}
+.seg button{padding:10px 15px}
+.seg .bdg{display:inline-block;min-width:20px;margin-left:6px;padding:3px 6px;border-radius:999px;background:#C8102E;color:#FFFFFF;font-size:11px;line-height:1;text-align:center;vertical-align:1px}
+.seg .bdg:empty{display:none}
+.vw{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.card>h2{margin:0;padding:16px 20px 10px;font-weight:900;text-transform:uppercase;font-size:22px;line-height:1.1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.card>h2 small{font-weight:400;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink-500)}
+.card .lead{margin:0;padding:0 20px 14px;font-size:14px;font-weight:400;color:var(--ink-700);max-width:70ch}
+.card.today{box-shadow:0 0 0 3px var(--ink),var(--shadow-sm)}
+.tag{font:700 11px/1 var(--font);text-transform:uppercase;letter-spacing:.06em;padding:5px 8px;border-radius:999px;background:var(--ink-100);color:var(--ink);white-space:nowrap}
+.tag.arr{background:#E3F4E6;color:#14532D}
+.tag.dep{background:#FDECEA;color:#7F1D1D}
+.tag.warn{background:#FFF1C2;color:#5C4400}
+.tag.bad{background:#FDECEA;color:#7F1D1D}
+.erow{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;padding:10px 20px;border:0;border-top:1px solid var(--ink-100);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.erow:hover{background:#FAFAF6}
+.erow>i{width:12px;height:12px;border-radius:50%}
+.erow .t{min-width:0}
+.erow .t b{display:block;font-weight:700;font-size:15px;line-height:1.25}
+.erow .t span{display:block;font-size:13.5px;color:var(--ink-700);font-weight:400}
+.blk{border-top:1px solid var(--ink-100);padding:12px 20px;display:flex;flex-direction:column;gap:6px}
+.blk>b{font:700 12px/1.4 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-500)}
+.blk p{margin:0;font-size:14px;font-weight:400;line-height:1.45}
+.blk p strong{font-weight:700}
+.blk .num2{font-variant-numeric:tabular-nums;font-weight:700}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+.names button{font:600 13px/1 var(--font);padding:6px 11px;border-radius:999px;border:1.5px solid var(--ink-150);background:var(--white);color:var(--ink);cursor:pointer}
+.names button:hover{border-color:var(--ink-500)}
+.acts{display:flex;flex-direction:column;gap:4px}
+.acts p{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.acts u{text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums;min-width:62px}
+.acts .who2{color:var(--ink-700)}
+.miss{color:#9A1B1B;font-weight:700}
+.quiet{padding:4px 20px 16px;margin:0;font-size:14px;color:var(--ink-500);font-weight:400}
+/* open dates */
+.odc{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:0 20px 16px}
+.odc label{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-500)}
+.odc input[type=number]{width:110px;font:400 15px/1.2 var(--font);color:var(--ink);background:var(--white);border:1.5px solid var(--ink-150);border-radius:999px;padding:9px 14px}
+.odc input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#14181A}
+.odc input:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+table.od{width:100%;min-width:620px;border-collapse:collapse}
+.od th{text-align:left;font:700 12px/1.2 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-500);padding:10px 12px;border-bottom:1px solid var(--ink-150);white-space:nowrap}
+.od th:first-child,.od td:first-child{padding-left:20px}
+.od th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.od td{padding:10px 12px;border-top:1px solid var(--ink-100);vertical-align:top;font-weight:400}
+.od tr.mh td{background:#F6F5EE;font:900 14px/1 var(--font);text-transform:uppercase;letter-spacing:.04em;padding-top:10px;padding-bottom:10px}
+.od .wk{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.od .cell{display:flex;flex-direction:column;gap:4px;min-width:120px}
+.od .open{font:700 18px/1 var(--font);font-variant-numeric:tabular-nums}
+.od .open small{font-weight:400;font-size:12px;color:var(--ink-500);margin-left:4px}
+.od .meter{height:6px;border-radius:999px;background:var(--ink-100);overflow:hidden;display:flex}
+.od .meter span{display:block;height:100%}
+.od .meter .mc{background:var(--ink)}
+.od .meter .mp{background:repeating-linear-gradient(135deg,var(--ink-500) 0 3px,var(--ink-150) 3px 6px)}
+.od .who3{font-size:12px;color:var(--ink-700);line-height:1.35}
+.od td.fit{background:#EAF6EC}
+.od td.nofit{opacity:.45}
+.od td.full .open{color:#9A1B1B}
+/* checks */
+.sum{display:flex;flex-wrap:wrap;gap:8px}
+.sum button{font:600 14px/1 var(--font);padding:9px 14px;border-radius:999px;border:1.5px solid var(--ink-150);background:var(--white);color:var(--ink);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sum button b{font-weight:900;font-variant-numeric:tabular-nums}
+.sum button.hot{border-color:#C8102E}
+.crow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:4px 14px;align-items:start;width:100%;padding:10px 20px;border:0;border-top:1px solid var(--ink-100);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.crow:hover{background:#FAFAF6}
+.crow .d{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.crow .d i{width:10px;height:10px;border-radius:50%;flex:none}
+.crow .t{min-width:0;font-size:14px;font-weight:400;line-height:1.4}
+.crow .t b{font-weight:700}
+.crow .t span{display:block;color:var(--ink-700);font-size:13px}
+.who-act{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.who-act .note{margin:0}
+@media (max-width:560px){.erow{padding:10px 16px}.crow{grid-template-columns:minmax(0,1fr) auto}.crow .d{grid-column:1/-1}.card>h2{padding:14px 16px 8px}.blk{padding:12px 16px}.odc{padding:0 16px 14px}}
+@media print{.who-act,.sum{display:none!important}.card{box-shadow:none;border:1px solid #D7DBDC}}
+.ms .ml{display:flex;flex-direction:column;gap:4px}
+.ms .ml span{font-size:14px;line-height:1.3;white-space:nowrap}
+.ms .ml span b{font-weight:700;font-variant-numeric:tabular-nums}
+.ms .ml span small{display:block;font-size:12px;color:var(--ink-500)}
+.ms .ml span.pend{font-style:italic}
+.ms td.mt{font-weight:900;font-variant-numeric:tabular-nums;font-size:16px;text-align:right;padding-right:20px}
+.ms th:last-child{text-align:right;padding-right:20px}
+.ms tr.tdy td{background:#FFF9D6}
+.mtot{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font);padding:9px 14px;border-radius:999px;border:1.5px solid var(--ink-150);background:var(--white)}
+.mtot i{width:10px;height:10px;border-radius:50%}
+.mtot b{font-weight:900;font-variant-numeric:tabular-nums}
+/* housing board */
+.hnav .btn{padding:9px 14px}
+.hnav input[type=date]{font:400 14px/1.2 var(--font);color:var(--ink);background:var(--white);border:1.5px solid var(--ink-150);border-radius:999px;padding:9px 12px;min-height:40px}
+.hc>h2 i{width:14px;height:14px;border-radius:50%;align-self:center}
+.area{border-top:1px solid var(--ink-100);padding:12px 20px 16px;display:flex;flex-direction:column;gap:10px}
+.ah{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.ah b{font:900 15px/1.2 var(--font);text-transform:uppercase;letter-spacing:.02em}
+.ah span:not(.tag){font-size:13px;color:var(--ink-500);font-weight:400}
+.cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.cab{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--ink-150);background:var(--white);text-align:left;font:inherit;color:inherit}
+.cab b{font-weight:700;font-size:14px;line-height:1.2}
+.cab span{font-size:12px;color:var(--ink-500);font-weight:400}
+.cab em{font-style:normal;font-weight:700;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.cab em.free{color:var(--ink-500);font-weight:600}
+.cab small{font-size:12px;font-weight:400;color:var(--ink-700);overflow-wrap:anywhere}
+.cab.off{background:repeating-linear-gradient(135deg,#F2F1EA 0 6px,#FFFFFF 6px 12px);border-style:solid;opacity:.7}
+.cab.off em{color:var(--ink-500)}
+.cab.bk{border-style:solid;border-color:transparent;cursor:pointer}
+.cab.bk:hover{filter:brightness(.97)}
+.cab.dup{box-shadow:0 0 0 2px #C8102E}
+.t1{background:#FFF3B0}.t2{background:#D8F0DC}.t3{background:#D6E8F5}.t4{background:#F6DCE6}.t5{background:#E7E0F5}.t6{background:#FBE3CC}
+.gchip{font:600 13px/1 var(--font);padding:7px 12px;border-radius:999px;border:0;color:#14181A;cursor:pointer}
+.hc .blk p.miss{font-size:14px}
+@media (max-width:560px){.area{padding:12px 16px 14px}.cabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.names .gchip{border:0}
+.names .gchip.t1{background:#FFF3B0}.names .gchip.t2{background:#D8F0DC}.names .gchip.t3{background:#D6E8F5}.names .gchip.t4{background:#F6DCE6}.names .gchip.t5{background:#E7E0F5}.names .gchip.t6{background:#FBE3CC}
+.seg.hm{background:var(--ink-100)}
+.cabs.co{padding:4px 20px 12px}
+.cab.hot{border-style:solid;border-color:#C8102E;background:#FFF5F5}
+.cab.hot em{color:#9A1B1B}
+.imp{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 20px;border-top:1px solid var(--ink-100)}
+.imp:first-child{border-top:0}
+.imp .ck{width:22px;height:22px;border-radius:6px;border:2px solid var(--ink-500);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;line-height:1}
+.imp.dn .ck{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.imp .t{min-width:0}
+.imp .t b{display:block;font-weight:700;font-size:15px;line-height:1.3}
+.imp .t span{display:block;font-size:13.5px;color:var(--ink-700);font-weight:400}
+.imp .t small{display:block;font-size:13px;color:var(--ink-500);margin-top:2px}
+.imp.dn .t b{text-decoration:line-through;color:var(--ink-500)}
+.card a{color:var(--ink);font-weight:600}
+.sum label{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font);color:var(--ink-700)}
+.sum label input{width:18px;height:18px;margin:0;accent-color:#14181A}
+@media (max-width:560px){.cabs.co{padding:4px 16px 12px}.imp{padding:12px 16px}}
+.ev.impv{background:var(--white)!important;color:#14181A!important;box-shadow:inset 0 0 0 2px #14181A!important}
+.ev.impv.P{background:repeating-linear-gradient(135deg,#FFFFFF 0 6px,#F2F1EA 6px 12px)!important}
+.pill.I{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.row.impr .t b{font-weight:900}
+.panel .meta .motto{margin:0 0 10px;font:900 clamp(18px,2.4vw,26px)/1 var(--font);text-transform:uppercase;letter-spacing:.1em;color:#14181A;display:inline-flex;align-items:center;gap:12px}
+.panel .meta .motto::before{content:"";width:36px;height:6px;border-radius:3px;background:var(--frame)}
+@media print{.panel .meta .motto{font-size:14px;margin-bottom:4px}}
+
+.imp button.ck{background:var(--white);cursor:pointer;padding:0;color:inherit;font:inherit;font-weight:900;font-size:14px}
+.imp.dn button.ck{background:var(--ink);color:var(--white)}
+.imp button.ck:hover{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink-100)}
+.imp button.ck:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.note-err{color:var(--ink)!important;font-weight:700}
+/* Interns view: weekly schedule grid, housing board, and the add/edit sheet */
+.in-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:0 20px 16px}
+.in-bar .sp{flex:1 1 auto}
+.in-bar label{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--font);color:var(--ink-700)}
+.in-bar input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:#14181A}
+.btn.pri{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.in-tw{overflow-x:auto;border-top:1px solid var(--ink-100)}
+.in-tbl{width:100%;min-width:640px;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.in-tbl th{font:700 12px/1.2 var(--font);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-500);text-align:left;padding:10px 8px;border-bottom:1px solid var(--ink-100);white-space:nowrap}
+.in-tbl th small{display:block;font-weight:400;letter-spacing:0;text-transform:none;font-size:12px;margin-top:2px}
+.in-tbl th.tdy{color:var(--ink)}
+.in-tbl td{padding:9px 8px;border-top:1px solid var(--ink-100);vertical-align:top;font-weight:400}
+.in-tbl tr:first-child td{border-top:0}
+.in-tbl td.nm{min-width:170px;padding-left:20px;position:sticky;left:0;background:var(--white);z-index:1;box-shadow:1px 0 0 var(--ink-100)}
+.in-tbl thead th:first-child{position:sticky;left:0;background:var(--white);z-index:2}
+.in-tbl th.mst,.in-tbl td.mst{border-left:2px solid var(--ink-150)}
+.in-tbl th:not(:first-child),.in-tbl td:not(.nm){min-width:76px}
+.in-tbl td.tdy{background:#FAFAF2}
+.in-nm{display:flex;gap:10px;align-items:flex-start;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.in-nm i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px}
+.in-nm>span{display:block;min-width:0}
+.in-nm b{display:block;font-weight:700;font-size:15px;line-height:1.25}
+.in-nm>span>span{display:block;font-size:12.5px;color:var(--ink-500)}
+.in-nm:hover b{text-decoration:underline}
+.in-nm[disabled]{cursor:default}
+.in-nm[disabled]:hover b{text-decoration:none}
+.in-sh{display:inline-block;font-weight:600}
+.in-off{display:inline-block;font:700 11px/1 var(--font);text-transform:uppercase;letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:var(--ink-100);color:var(--ink-700)}
+.in-na{color:var(--ink-150)}
+.in-tn{background:none;border:0;padding:0;font:inherit;color:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(20,24,26,.3);text-underline-offset:2px}
+.in-tn[disabled]{cursor:default;text-decoration:none}
+.gchip[disabled]{cursor:default}
+.ev .it.in-offd{font-style:italic;opacity:.7}
+#int .month,#int .lmonth{margin-top:0}
+.cab.in-occ{border-style:solid;border-color:#33B04A;background:#D8F0DC}
+.cab.in-occ em{color:#14532D}
+.cab.in-full{border-style:solid;border-color:#B99A00;background:#FFF3B0}
+.cab.in-full em{color:#5C4400}
+.in-sw-occ{background:#D8F0DC;box-shadow:inset 0 0 0 1.5px #33B04A}
+.in-sw-full{background:#FFF3B0;box-shadow:inset 0 0 0 1.5px #B99A00}
+.in-sw-open{background:var(--white);box-shadow:inset 0 0 0 1.5px var(--ink-150)}
+.spt td.in-fullc{background:#FFFBE6}
+.spt th.tdy{color:var(--ink)}
+.spt .sb[disabled]{cursor:default}
+.in-who{display:flex;flex-direction:column;gap:1px;align-items:flex-start;text-align:left;background:var(--white);border:1.5px solid var(--ink-150);border-radius:8px;padding:6px 9px;margin-top:4px;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+.in-who b{font-weight:700;font-size:13.5px;line-height:1.2}
+.in-who span{font-size:12px;color:var(--ink-500);font-variant-numeric:tabular-nums}
+.in-who:hover{border-color:var(--ink-500)}
+.in-who[disabled]{cursor:default}
+.names button[disabled]{cursor:default}
+.in-camp{padding:4px 0 8px}
+.in-camp h3{margin:0;padding:12px 20px 6px;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.in-camp h3 i{width:12px;height:12px;border-radius:50%}
+.in-hr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:10px 20px;border-top:1px solid var(--ink-100);font-weight:400}
+.in-hr b{font-weight:700}
+.in-hr .wh{font-size:13.5px;color:var(--ink-700);font-variant-numeric:tabular-nums;white-space:nowrap}
+.in-hr .un{color:var(--ink-500);font-style:italic}
+.in-form{padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.in-form fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.in-form legend{font:900 14px/1 var(--font);text-transform:uppercase;letter-spacing:.04em;padding:0 0 8px}
+.in-form label{display:flex;flex-direction:column;gap:5px;font:700 12px/1 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-500);min-width:0}
+.in-form label.w2{grid-column:1/-1}
+.in-form input,.in-form select,.in-form textarea{font:400 15px/1.3 var(--font);color:var(--ink);background:var(--white);border:1.5px solid var(--ink-150);border-radius:10px;padding:9px 11px;min-width:0;width:100%;text-transform:none;letter-spacing:0}
+.in-form textarea{min-height:64px;resize:vertical}
+.in-form input:focus-visible,.in-form select:focus-visible,.in-form textarea:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.in-form .hint{grid-column:1/-1;margin:-4px 0 0;font-size:13px;font-weight:400;color:var(--ink-500)}
+.in-days{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+.in-day{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center}
+.in-day b{font:700 13px/1 var(--font);text-transform:uppercase;letter-spacing:.06em}
+.in-day button{font:700 12px/1 var(--font);text-transform:uppercase;letter-spacing:.06em;border:1.5px solid var(--ink-150);background:var(--white);color:var(--ink-700);border-radius:999px;padding:8px 12px;cursor:pointer}
+.in-day button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.in-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 22px 20px;border-top:1px solid var(--ink-100)}
+.in-acts .sp{flex:1 1 auto}
+.in-acts .del{color:#C8102E;border-color:#E9B4BD}
+.in-acts .del.arm{background:#C8102E;color:#FFFFFF;border-color:#C8102E}
+.in-msg{margin:0;padding:0 22px;font-size:14px;font-weight:700;color:#C8102E}
+.in-msg:empty{display:none}
+.in-ev .lsched{padding:4px 20px 16px}
+.in-ev .lead{padding-bottom:6px}
+@media (max-width:560px){.in-form fieldset{grid-template-columns:1fr}.in-hr{grid-template-columns:1fr;padding:10px 16px}.in-bar{padding:0 16px 14px}.in-tbl td.nm{padding-left:16px}}
+.wk-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:0 20px 16px}
+.wk-act .note{font-size:13px;color:var(--ink-500)}
+@media (max-width:560px){.wk-act{padding:0 16px 14px}}
+@media print{.wk-act{display:none!important}}
+.spt td{vertical-align:top}
+.spt td.sn{font-weight:700;white-space:nowrap;position:sticky;left:0;background:var(--white);z-index:1}
+.spt thead th:first-child{position:sticky;left:0;background:var(--white);z-index:1}
+.spt td.free{color:var(--ink-500);font-size:13px}
+.spt td.bk{padding:6px 8px;min-width:130px}
+.spt .sb{display:block;width:100%;border:0;border-radius:8px;padding:6px 8px;margin:0 0 4px;text-align:left;font:700 13px/1.25 var(--font);color:#14181A;cursor:pointer}
+.spt .sb:last-child{margin-bottom:0}
+.spt .sb small{display:block;font-weight:400;font-size:12px}
+.spt .sb.dup{box-shadow:0 0 0 2px #C8102E}
+.spt th{min-width:108px}
+.spt th:first-child{min-width:0}
+.spt td.sn small{display:block;font-weight:400;font-size:12px;color:var(--ink-500);white-space:nowrap}
+.spt tr.mh td{position:sticky;left:0}
+.spt tr.mh td small{font:400 12px/1 var(--font);text-transform:none;letter-spacing:0;color:var(--ink-500);margin-left:10px}
+.chs td{vertical-align:top}
+.chs td .lnk{font-size:14px;font-weight:600}
+/* date picker: tap a date box for a month calendar with month and year drop-downs */
+.dp{position:fixed;z-index:20;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:12px;width:292px;max-width:calc(100vw - 16px);font-family:var(--font)}
+.dp .dh{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.dp .dh select{flex:1;min-width:0;font:600 14px/1.2 var(--font);border:1.5px solid var(--ink-150);border-radius:999px;padding:7px 10px;background:var(--white);color:var(--ink)}
+.dp .dh button{flex:none;font:700 16px/1 var(--font);border:0;background:var(--ink-100);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--ink)}
+.dp .dg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.dp .dw{font:700 11px/1 var(--font);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-500);text-align:center;padding:6px 0}
+.dp .dg button{font:600 14px/1 var(--font);border:0;background:none;border-radius:8px;height:36px;cursor:pointer;color:var(--ink);font-variant-numeric:tabular-nums}
+.dp .dg button:hover{background:var(--ink-100)}
+.dp .dg button.o{color:var(--ink-500);font-weight:400}
+.dp .dg button.t{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.dp .dg button.s{background:var(--ink);color:var(--white)}
+.dp .dg button:disabled{opacity:.3;cursor:default;background:none}
+.dp .df{display:flex;justify-content:space-between;margin-top:6px}
+input[type=date]{cursor:pointer}
+@media print{.dp{display:none!important}}
 </style>
 
 <div class="wrap">
   <div class="frame"><div class="panel">
     <img src="assets/logos/lockup-full-color.png" alt="Crowders Camps" width="6919" height="774">
-    <div class="meta"><h1>All Camps</h1><span id="cc-range"></span></div>
+    <div class="meta"><p class="motto">Be on Mission</p><h1>All Camps</h1><span id="cc-range">Oct 2, 2026 – Nov 21, 2027 · 120 events</span></div>
   </div></div>
 
   <div class="bar">
@@ -244,6 +503,14 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
       <div class="seg" role="group" aria-label="View">
         <button id="v-cal" aria-pressed="true">Calendar</button>
         <button id="v-list" aria-pressed="false">List</button>
+        <button id="v-week" aria-pressed="false">This week</button>
+        <button id="v-meals" aria-pressed="false">Meals</button>
+        <button id="v-house" aria-pressed="false">Housing</button>
+        <button id="v-space" aria-pressed="false">Meeting Space</button>
+        <button id="v-chu" aria-pressed="false">Chutes</button>
+        <button id="v-imp" hidden></button><button id="v-ins" hidden></button><button id="v-int" hidden></button><button id="v-tour" hidden></button>
+        <button id="v-open" aria-pressed="false">Open dates</button>
+        <button id="v-chk" aria-pressed="false">Checks<span class="bdg" id="chk-n"></span></button>
       </div>
       <div class="menu">
         <button class="btn" id="det-btn" aria-expanded="false" aria-controls="det-pop">Event details<span id="det-n"></span></button>
@@ -251,11 +518,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
       </div>
       <button class="btn" id="pdf">Export PDF</button>
       <button class="btn" id="save">Save this view</button>
+      
     </div>
     <div class="legend" id="legend"></div>
   </div>
 
   <div class="who" id="who" role="group" aria-label="Show one staff member's shifts"></div>
+  <div class="who-act" id="who-act" hidden></div>
 
   <div class="filters" role="search">
     <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search events, activities or staff" aria-label="Search events, activities or staff" autocomplete="off" enterkeyhint="search"></label>
@@ -271,15 +540,137 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   <p class="pinfo" id="pinfo"></p>
   <div id="cal" class="list"></div>
   <div id="lst" class="list" hidden></div>
-  <p class="note"><span id="cc-built"></span> Where several groups hold Student Camp or Kids Camp on the same dates, they show as one event; tap it to see the groups. Solid bars are confirmed, striped bars are pending. Use Event details to show meals, activities and other items; italic items are pending. Search finds events, groups, activities and staff, and outlines the matching items.</p>
+  <div id="wk" class="vw" hidden></div>
+  <div id="meals" class="vw" hidden></div>
+  <div id="house" class="vw" hidden></div>
+  <div id="spc" class="vw" hidden></div>
+  <div id="chu" class="vw" hidden></div>
+  <div id="imp" class="vw" hidden></div>
+  <div id="ins" class="vw" hidden></div>
+  <div id="int" class="vw" hidden></div>
+  <div id="tour" class="vw" hidden></div>
+  <div id="open" class="vw" hidden></div>
+  <div id="chk" class="vw" hidden></div>
+  <p class="note"><span id="cc-built">Built from the CampWise exports of 11/5/2026. Cancelled events are left off. Staff assignments added 11/5/2026.</span> Where several groups hold Student Camp or Kids Camp on the same dates, they show as one event; tap it to see the groups. Solid bars are confirmed, striped bars are pending. Use Event details to show meals, activities and other items; italic items are pending. Search finds events, groups, activities and staff, and outlines the matching items.</p>
 </div>
 <div id="detail" class="scrim" hidden></div>
+
 
 <script>
 const CAMPS={ridge:{name:"Crowders Ridge",short:"Ridge"},smcc:{name:"South Mountain Christian Camp",short:"South Mountain"},springs:{name:"Crowders Springs",short:"Springs"}};
 const SHOW=["ridge", "smcc", "springs"];
-const EVENTS=CC_DATA.events;
-for(const k of ["range","built"])document.getElementById("cc-"+k).textContent=CC_DATA[k];
+// Calendar data lives in data/events.js (window.CC_DATA), refreshed every morning from the CampWise build.
+const TEST_EVENT=/\b(test|template)\b|not real/i; // template and test events stay off the calendar
+const EVENTS=((window.CC_DATA&&window.CC_DATA.events)||[]).filter(e=>!TEST_EVENT.test(e.title));
+// Calendar fixes set by Noah (Nov 2026), applied on top of each morning's CampWise data.
+// HIDE: events to leave off the calendar. COMBINE: show all groups under one event as a single entry, like Student Camp.
+const HIDE=[{camp:"springs",sub:"Fall Youth Pastor Retreat",start:"2026-11-20"}];
+const COMBINE=[{camp:"springs",sub:"REST Retreat"}];
+// STAFF_FIX: staff swaps made on this calendar only (not in the Schedules sheet), applied on top of the sheet. Set by Evan, Nov 2026.
+const STAFF_FIX=[{camp:"springs",title:"Pleasant Grove Baptist Church",d:"2026-12-31",n:"Xtreme Zip",from:/Harness:\s*Eli\b/i,to:"Harness: Zach"},
+  // "set" fills in the staff on an item that has none listed (only if it's still empty in the sheet).
+  {camp:"springs",title:"Crowders Springs",d:"2026-12-05",n:"Chutes",t:"14:20",set:"CLU · Hospitality: London 1 Controller: Cole 2 Tow Pro: Eli, Paetyn · Lead: Jeremy"}]; // LI Event Chutes moved to 2:20-3:00 PM in the Schedules sheet Dec 1 2026 (same crew). CLU = Eli, Paetyn, Abi, Cole; London has Hospitality. Lead: Jeremy added Nov 18 2026 (Springs/Ridge director)
+STAFF_FIX.push({camp:"springs",title:"Chutes",d:"2026-12-05",n:"Chutes Tubing",t:"18:00",from:/^(?!\s*Leads?\s*:)/,to:"Lead: Nathan "}); // 12/5 6:00-7:30 public Chutes: Nathan is the lead (changed Nov 24 2026 from Noah and Kayla, Springs/Ridge director); skipped if the sheet already lists a lead
+// Chutes changes (Nov 24 2026, Springs/Ridge director): Christine off the Chutes schedule through 11/30; Tayloranne added as a 4th Tow Pro on every
+// public Chutes night except November dates and 12/26.
+["2026-11-27","2026-11-28"].forEach(d=>STAFF_FIX.push({camp:"springs",title:"Chutes",d,n:"Chutes Tubing",from:/\s*Bathrooms?\s*:\s*Christine(?=\s*(?:$|[A-Z][a-z]+\s*:))|Christine,\s*|,\s*Christine\b/g,to:""}));
+["2026-12-05","2026-12-11","2026-12-12","2026-12-18","2026-12-19","2027-01-01"].forEach(d=>STAFF_FIX.push({camp:"springs",title:"Chutes",d,n:"Chutes Tubing",from:/^(?![\s\S]*Tayloranne)([\s\S]*?)(\d+\s*)?Tow\s*Pros?\s*:\s*/,to:"$14 Tow Pro: Tayloranne, "}));
+// Kaleb S. takes Bathrooms (cleaning) on 11/27 and 11/28 in place of Christine (Nov 24 2026, Springs/Ridge director). Runs after the Christine removal above.
+["2026-11-27","2026-11-28"].forEach(d=>STAFF_FIX.push({camp:"springs",title:"Chutes",d,n:"Chutes Tubing",from:/^(?![\s\S]*Bathrooms?\s*:)([\s\S]*?)\s*$/,to:"$1 Bathrooms: Kaleb S."}));
+// Will is the Lead on 11/28, 12/11 and 12/26 (set Nov 24 2026, changed from Tow Pro to Lead Nov 26 2026, Springs/Ridge director).
+// Skipped on a night where the sheet already lists a lead.
+["2026-11-28","2026-12-11","2026-12-26"].forEach(d=>STAFF_FIX.push({camp:"springs",title:"Chutes",d,n:"Chutes Tubing",from:/^(?!\s*Leads?\s*:)/,to:"Lead: Will "}));
+// Evan is the Lead on the 12/18 public night (Nov 27 2026, Springs/Ridge director). Skipped if the sheet already lists a lead.
+STAFF_FIX.push({camp:"springs",title:"Chutes",d:"2026-12-18",n:"Chutes Tubing",from:/^(?!\s*Leads?\s*:)/,to:"Lead: Evan "});
+// Nancy is the Lead on the 12/19 public night (Nov 30 2026, Springs/Ridge director). Skipped if the sheet already lists a lead.
+STAFF_FIX.push({camp:"springs",title:"Chutes",d:"2026-12-19",n:"Chutes Tubing",from:/^(?!\s*Leads?\s*:)/,to:"Lead: Nancy "});
+// Kaleb S. on Bathrooms for December public nights, skipped on any night Christine is scheduled (Nov 24 2026, Springs/Ridge director).
+["2026-12-05","2026-12-11","2026-12-12","2026-12-18","2026-12-19","2026-12-26"].forEach(d=>STAFF_FIX.push({camp:"springs",title:"Chutes",d,n:"Chutes Tubing",from:/^(?![\s\S]*Christine)(?![\s\S]*Bathrooms?\s*:)([\s\S]*?)\s*$/,to:"$1 Bathrooms: Kaleb S."}));
+// Wyatt added as a Tow Pro on every public Chutes night except 12/19 and 12/26 (Dec 4 2026, Springs/Ridge director). Tow Pro count goes up by one.
+["2026-12-05","2026-12-11","2026-12-12","2026-12-18","2027-01-01"].forEach(d=>STAFF_FIX.push({camp:"springs",title:"Chutes",d,n:"Chutes Tubing",from:/^(?![\s\S]*\bWyatt\b)([\s\S]*?)(\d+)?\s*Tow\s*Pros?\s*:\s*/,to:(m,pre,c)=>`${pre}${c?(+c+1)+" ":""}Tow Pro: Wyatt, `}));
+// Off the Tow Pro list (Dec 4 2026, Springs/Ridge director): Kaleb S. on 12/11, 12/18 and 1/1, Christine on 12/12. Tow Pro count goes down by one.
+[["2026-12-11","Kaleb S."],["2026-12-18","Kaleb S."],["2027-01-01","Kaleb S."],["2026-12-12","Christine"]].forEach(([d,who])=>{const w=who.replace(/\./g,"\\.");
+ STAFF_FIX.push({camp:"springs",title:"Chutes",d,n:"Chutes Tubing",from:new RegExp("(\\d+)?(\\s*Tow\\s*Pros?\\s*:[^:]*?)(?:"+w+",\\s*|,\\s*"+w+"(?![\\w.]))"),to:(m,c,mid)=>`${c?c-1:""}${mid}`})});
+// 1/1 8:30 PM Winter Retreat Chutes: same crew as the 1/1 public night (Dec 4 2026, Springs/Ridge director). Only while the sheet still says "see chutes schedule".
+STAFF_FIX.push({camp:"springs",title:"Pleasant Grove Baptist Church",d:"2027-01-01",n:"Chutes",from:/^\s*see chutes schedule\s*$/i,to:"Lead: Kaleb S. Hospitality: Paetyn 1 Controller: Abi 4 Tow Pro: Wyatt, Tayloranne, Christine, Cole"});
+// Kaleb S. is the Lead on the 1/1 public night (Dec 4 2026, Springs/Ridge director). Skipped if the sheet already lists a lead.
+STAFF_FIX.push({camp:"springs",title:"Chutes",d:"2027-01-01",n:"Chutes Tubing",from:/^(?!\s*Leads?\s*:)/,to:"Lead: Kaleb S. "});
+// New Year's CLU meal pairs (Evan, Nov 30 2026): Eli + Paetyn work meals together and Abi + Cole work meals together.
+// From 12/31, Eli + Paetyn take Pinecrest's meals at Ridge and Abi + Cole take Pleasant Grove's meals at Springs, to cut
+// trips between camps. Spots moved to Eli + Paetyn on 12/30 and 12/31 so Abi and Cole aren't on two things at once.
+// Paetyn keeps Chutes Hospitality on 1/1 (London swap undone Nov 30 2026). Each swap only applies while the sheet still lists the old staff.
+{const PG="Pleasant Grove Baptist Church",PB="Pinecrest Baptist",EP="Eli, Paetyn, interns",AC="Abi, Cole, interns";
+ [["springs",PG,"2026-12-29","Dinner","Eli, interns",EP],
+  ["springs",PG,"2026-12-30","Breakfast","Cole, interns",AC],["springs",PG,"2026-12-30","Lunch","Abi, interns",AC],["springs",PG,"2026-12-30","Dinner","Eli, interns",EP],["springs",PG,"2026-12-30","Spots","Paetyn, Abi","Eli, Paetyn"],
+  ["springs",PG,"2026-12-31","Breakfast","Paetyn, interns",AC],["springs",PG,"2026-12-31","Lunch","Cole, interns",AC],["springs",PG,"2026-12-31","Dinner","Abi, interns",AC],["springs",PG,"2026-12-31","Spots","Cole, Eli","Eli, Paetyn"],
+  ["springs",PG,"2027-01-01","Breakfast","Paetyn, interns",AC],["springs",PG,"2027-01-01","Lunch","Abi, interns",AC],["springs",PG,"2027-01-01","Dinner","Paetyn, interns",AC],
+  ["springs",PG,"2027-01-02","Breakfast","Abi, interns, Silver Spark","Abi, Cole, interns, Silver Spark"],
+  ["ridge",PB,"2026-12-31","Dinner","Eli, interns",EP],["ridge",PB,"2027-01-01","Breakfast","Cole, interns",EP],["ridge",PB,"2027-01-01","Lunch","Eli, interns",EP],
+  ["ridge",PB,"2027-01-01","Dinner","Zach, London, interns",EP],["ridge",PB,"2027-01-02","Breakfast","Eli, interns, Silver Spark","Eli, Paetyn, interns, Silver Spark"]
+ ].forEach(([camp,title,d,n,a,b])=>STAFF_FIX.push({camp,title,d,n,from:new RegExp("^\\s*"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*$"),to:b}));
+ // Zach + Kelly take Pleasant Grove's 8-10am Spots on 1/1 and 1/2 (CLU is on breakfast then). Evan, Nov 30 2026.
+ [["2027-01-01","Abi, Eli"],["2027-01-02","Paetyn, Cole"]].forEach(([d,a])=>STAFF_FIX.push({camp:"springs",title:PG,d,n:"Spots",t:"08:00",from:new RegExp("^\\s*"+a+"\\s*$"),to:"Zach, Kelly"}));
+ // Sierra + Evan on Pinecrest's 8-10am Roosters at Ridge on 1/1 and 1/2 (Evan, Nov 30 2026).
+ [["2027-01-01","Morgan, Mek"],["2027-01-02","Sierra, Lillie"]].forEach(([d,a])=>STAFF_FIX.push({camp:"ridge",title:PB,d,n:"Roosters",t:"08:00",from:new RegExp("^\\s*"+a+"\\s*$"),to:"Sierra, Evan"}));}
+// AUTO_HOUSE (Evan, Nov 2026): Ridge overnight groups staying between now and 5/20/2027 that have no cabins in the
+// Schedules sheet get cabins sized to the group automatically (calendar only, not in the sheet or CampWise).
+// Until real numbers come in, groups are split 50/50: boys in the Bunkhouses then Treehouse, girls in the Dorms then
+// Lakeview. Groups of 100+ also get Overlook 1-4 for leaders (those beds count toward the group). Cabins another
+// group already has on overlapping nights are skipped. Re-runs whenever the sheet or a group's size changes.
+const AUTO_HOUSE={camp:"ridge",from:"2026-11-09",to:"2027-05-20",lead:100,
+  leaders:["Overlook 1","Overlook 2","Overlook 3","Overlook 4"],
+  // Bunkhouse 1 is left out: it's a meeting space during these months (Evan, Nov 2026).
+  boys:["Bunkhouse 2","Bunkhouse 3","Treehouse Cabin 12","Treehouse Cabin 13","Treehouse Cabin 14","Treehouse Cabin 15","Treehouse Cabin 16","Treehouse Cabin 17","Treehouse Cabin 18","Treehouse Cabin 19"],
+  // Lakeview 7 and 9 go first: they're closest to the bathhouse (Evan, Nov 2026).
+  girls:["Lakeview Cabin 7","Lakeview Cabin 9","Dorm 1","Dorm 2","Dorm 3","Lakeview Cabin 1","Lakeview Cabin 2","Lakeview Cabin 3","Lakeview Cabin 4","Lakeview Cabin 5","Lakeview Cabin 6","Lakeview Cabin 8","Lakeview Cabin 10","Lakeview Cabin 11 (ADA)"]};
+function autoHouse(){
+  const A=AUTO_HOUSE,beds={};HOUSING[A.camp].forEach(a=>a.cabins.forEach(([n,b,,off])=>{if(!off)beds[HKEY(n)]=b}));
+  const all=EVENTS.filter(e=>e.camp===A.camp&&e.start!==e.end);
+  all.forEach(e=>{if(e.items.some(i=>i.auto))e.items=e.items.filter(i=>!i.auto);e.autoShort=0});
+  const lodged=e=>e.items.some(i=>i.g==="lodge"&&!/bathroom/i.test(i.n));
+  all.filter(e=>e.start<=A.to&&e.end>A.from&&!lodged(e)&&e.att>0).sort((a,b)=>a.start.localeCompare(b.start)).forEach(e=>{
+    // Skip cabins another group has those nights, and any cabin booked as a meeting space (this group's or another's).
+    const used=new Set();all.forEach(x=>{if(x===e||(x.start<e.end&&e.start<x.end))x.items.forEach(i=>{if(i.g==="lodge"||i.g==="space")used.add(HKEY(i.n))})});
+    const add=[];let need=e.att;
+    const fill=(list,want,lab)=>{let got=0;for(const n of list){if(got>=want)break;if(used.has(HKEY(n)))continue;add.push([n,lab]);got+=beds[HKEY(n)]||0}return Math.max(0,want-got)};
+    if(e.att>=A.lead){A.leaders.forEach(n=>{if(!used.has(HKEY(n))){add.push([n,"Leaders"]);need-=beds[HKEY(n)]||0}});need=Math.max(0,need)}
+    const boys=Math.ceil(need/2);e.autoShort=fill(A.boys,boys,"Boys")+fill(A.girls,need-boys,"Girls");
+    e.items=e.items.concat(add.map(([n,lab])=>({d:e.start,t:"",e:"",g:"lodge",n,x:e.end,o:lab+" · auto-assigned",auto:1})));
+    e.hay=low([e.title,e.sub,CAMPS[e.camp].name,CAMPS[e.camp].short,STATUS[e.status]].concat(e.groups.map(g=>g.name+" "+g.event)).join(" ")+" "+e.items.map(itemText).join(" "));
+  });
+}
+// ADD_ITEMS: schedule items added on this calendar only (not in the Schedules sheet). Set by Evan, Nov 2026.
+const ADD_ITEMS=[{camp:"ridge",title:"Holy Trinity Catholic Academy",d:"2026-11-13",t:"11:30",e:"12:30",g:"ops",n:"Bucks",o:"Abi, Cole, Evan"},
+  // New Year's afternoon shifts (Nov 30 2026): Bucks at Ridge for Eli + Paetyn, Spots at Springs for Abi + Cole, so neither pair changes camps.
+  {camp:"ridge",title:"Pinecrest Baptist",d:"2027-01-01",t:"14:00",e:"16:00",g:"ops",n:"Bucks",o:"Eli, Paetyn"},
+  {camp:"springs",title:"Pleasant Grove Baptist Church",d:"2027-01-01",t:"14:00",e:"16:00",g:"ops",n:"Spots",o:"Abi, Cole"},
+  // Evening shifts 9-10:30pm (Nov 30 2026): Spots at Springs 12/30 + 12/31 for Abi + Cole, Bucks at Ridge 12/31 for Eli + Paetyn.
+  {camp:"springs",title:"Pleasant Grove Baptist Church",d:"2026-12-30",t:"21:00",e:"22:30",g:"ops",n:"Spots",o:"Abi, Cole"},
+  {camp:"springs",title:"Pleasant Grove Baptist Church",d:"2026-12-31",t:"21:00",e:"22:30",g:"ops",n:"Spots",o:"Abi, Cole"},
+  {camp:"ridge",title:"Pinecrest Baptist",d:"2026-12-31",t:"21:00",e:"22:30",g:"ops",n:"Bucks",o:"Eli, Paetyn"}];
+// DROP_ITEMS: schedule items taken off on this calendar only (not in the Schedules sheet). Set by Evan, Nov 2026.
+const DROP_ITEMS=[{camp:"ridge",title:"Pinecrest Baptist",d:"2027-01-01",n:/^barn clean ?up$/i}];
+function addItems(e){DROP_ITEMS.forEach(r=>{if(r.camp===e.camp&&String(e.title).toLowerCase()===r.title.toLowerCase())e.items=e.items.filter(i=>!(i.d===r.d&&r.n.test(String(i.n).trim())))});ADD_ITEMS.forEach(a=>{if(a.camp!==e.camp||String(e.title).toLowerCase()!==a.title.toLowerCase())return;
+  if(e.items.some(i=>i.d===a.d&&i.t===a.t&&i.n===a.n))return;const{camp,title,...it}=a;e.items=e.items.concat([it]).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:(x.t||"").localeCompare(y.t||""))})}
+function fixStaff(e){addItems(e);STAFF_FIX.forEach(f=>{if(f.camp!==e.camp||String(e.title).toLowerCase()!==f.title.toLowerCase())return;e.items.forEach(i=>{if(i.d!==f.d||i.n!==f.n||(f.t&&i.t!==f.t))return;if(f.set){if(!(i.o||"").trim())i.o=f.set}else if(i.o&&f.from.test(i.o))i.o=i.o.replace(f.from,f.to)})})}
+{const lo=s=>String(s||"").toLowerCase().trim();
+ for(let n=EVENTS.length-1;n>=0;n--){const e=EVENTS[n];if(HIDE.some(h=>h.camp===e.camp&&lo(h.sub)===lo(e.sub)&&(!h.start||h.start===e.start)))EVENTS.splice(n,1)}
+ COMBINE.forEach(r=>{
+  const sets={};EVENTS.forEach(e=>{if(e.camp===r.camp&&lo(e.sub)===lo(r.sub)&&!e.groups.length)(sets[e.start+"|"+e.end]??=[]).push(e)});
+  Object.values(sets).forEach(list=>{if(list.length<2)return;
+   const items=[],meal={};
+   list.forEach(e=>e.items.forEach(i=>{
+     if(i.g==="meal"){const k=i.d+"|"+i.t+"|"+lo(i.n);if(meal[k]){meal[k].c=(meal[k].c||0)+(i.c||0)||undefined;if(!i.p)delete meal[k].p;if(i.o&&!meal[k].o)meal[k].o=i.o;return}meal[k]={...i};items.push(meal[k]);return}
+     if(!items.some(x=>x.d===i.d&&x.t===i.t&&x.g===i.g&&x.n===i.n&&(x.o||"")===(i.o||"")))items.push({...i});
+   }));
+   const st=list.every(e=>e.status==="C")?"C":list.every(e=>e.status==="P")?"P":"M";
+   const m={camp:r.camp,title:list[0].sub,sub:list.length+" groups",start:list[0].start,end:list[0].end,status:st,att:list.reduce((a,e)=>a+(e.att||0),0),
+     groups:list.map(e=>({name:e.title,event:e.sub,status:e.status,att:e.att})).sort((a,b)=>a.name.localeCompare(b.name)),items};
+   const at=EVENTS.indexOf(list[0]);list.forEach(e=>EVENTS.splice(EVENTS.indexOf(e),1));EVENTS.splice(at,0,m);
+  });
+ });
+}
+{const r=document.getElementById("cc-range"),b=document.getElementById("cc-built");if(window.CC_DATA){if(r)r.textContent=String(CC_DATA.range||"").replace(/\d+ events/,EVENTS.length+" events");if(b&&CC_DATA.built)b.textContent=CC_DATA.built+" Refreshed every morning."}}
 const MASTER=SHOW.length>1;
 const on=new Set(SHOW);
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -294,44 +685,50 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const STATUS={C:"Confirmed",P:"Pending",M:"Mixed"};
 EVENTS.forEach((e,i)=>e.id=i);
 // Event details: each event's CampWise items, {d:date, t/e:start/end time, x:end date if multi-day, g:type, n:name, c:count, o:notes, p:pending}
-const GROUPS=[["arr", "Arrival & departure"], ["meal", "Meals"], ["prog", "Program"], ["act", "Activities"], ["space", "Meeting spaces"], ["lodge", "Lodging"], ["rent", "Rentals"], ["pkg", "Package"], ["ops", "Staff & operations"], ["poc", "Staff contact"]];
+const GROUPS=[["arr", "Arrival & departure"], ["meal", "Meals"], ["prog", "Program"], ["act", "Activities"], ["space", "Meeting Space"], ["lodge", "Lodging"], ["rent", "Rentals"], ["pkg", "Package"], ["ops", "Staff & operations"], ["poc", "Staff contact"]];
 const GL=Object.fromEntries(GROUPS);
 const P=new URLSearchParams(location.search);
 const det=new Set();
 {let v=P.get("details");if(v==null)try{v=localStorage.getItem("details")}catch(_){}
- if(v==null)v="meal,act,ops,prog";
+ if(v==null)v="meal,act,ops,prog,space";
  (v||"").split(",").forEach(k=>{if(GL[k])det.add(k)})}
 {const c=(P.get("camp")||"").split(",").filter(c=>SHOW.includes(c));if(c.length){on.clear();c.forEach(x=>on.add(x))}}
 const tm=s=>{if(!s)return"";let[h,m]=s.split(":").map(Number);const ap=h<12?"am":"pm";h=h%12||12;return h+(m?":"+String(m).padStart(2,"0"):"")+ap};
 const tr=i=>i.t?tm(i.t)+(i.e&&i.e!==i.t?"–"+tm(i.e):""):"";
-const isSpan=i=>!!i.x||!i.t||i.t==="00:00";
+const isSpan=i=>!i.day&&(!!i.x||!i.t||i.t==="00:00");
 // Search and date range: F.q is the search text, F.from/F.to are YYYY-MM-DD or "".
 const F={q:"",from:"",to:""};
 // Staff name bar. Spellings follow the Summer Staff Language doc. Names match as whole words in
 // item notes and staff contacts, so "Eli" never matches "Deli".
-const NAMES=["Eli","Paetyn","Cole","Abi","Zach","London","Justin B","Kayla","Evan","Noah O","Kaleb S.","Lillie","Maddie","Morgan","Mek","Sierra","Christine","Payton W"];
+const NAMES=["Eli","Paetyn","Cole","Abi","Zach","London","Justin B","Kayla","Evan","Noah O","Kaleb S.","Lillie","Maddie","Morgan","Mek","Sierra","Christine","Tayloranne","Kelly","Payton W","Will","Nathan","Jeremy","Nancy","Nate","Tracy"];
 let WHO="",WHO_RE=null;
 function setWho(n){WHO=NAMES.includes(n)?n:"";WHO_RE=WHO?new RegExp("(?<![\\p{L}\\p{N}])"+WHO.replace(/\.$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+")+"(?![\\p{L}\\p{N}])","u"):null}
 setWho(P.get("who")||"");
 const whoHit=i=>!!WHO_RE&&(WHO_RE.test(i.o||"")||(i.g==="poc"&&WHO_RE.test(i.n||"")));
 let QT=[];
 const low=s=>String(s||"").toLowerCase();
-const itemText=i=>low(i.n+" "+(i.o||"")+" "+(i.m||"")+" "+(GL[i.g]||""));
+const itemText=i=>low(i.n+" "+(i.o||"")+" "+(GL[i.g]||""));
 const itemHit=i=>(QT.length&&QT.some(w=>itemText(i).includes(w)))||whoHit(i);
 const icl=i=>"it"+(i.p?" pend":"")+(itemHit(i)?" hit":"");
-const shown=e=>det.size||QT.length||WHO_RE?e.items.filter(i=>det.has(i.g)||itemHit(i)):[];
+// Meeting Space (Evan, Nov 2026): a group's meeting spaces show under every day they have them, not once for the whole stay.
+function spaceDays(its){const out=[],rest=[],seen=new Set();its.forEach(i=>{if(i.g!=="space"||i.day||!i.d){rest.push(i);return}const end=i.x&&i.x>i.d?i.x:i.d;
+  for(let d=D(i.d);key(d)<=end;d=add(d,1)){const k=key(d);if(seen.has(k+"|"+i.n))continue;seen.add(k+"|"+i.n);const c={...i,d:k,day:1,t:k===i.d&&i.t!=="00:00"?i.t||"":"",e:""};delete c.x;out.push(c)}});
+  return out.concat(rest)}
+const shown=e=>det.size||QT.length||WHO_RE?spaceDays(e.items.filter(i=>det.has(i.g)||itemHit(i))):[];
 // Everything searchable about an event, lower-cased once.
+// Combined events show "Group Name (expected count)" in place of "N groups" on bars and list rows.
+const subOf=e=>e.groups.length?e.groups.map(g=>g.name+(g.att!=null?" ("+g.att+")":"")).join(", "):e.sub;
 EVENTS.forEach(e=>e.hay=low([e.title,e.sub,CAMPS[e.camp].name,CAMPS[e.camp].short,STATUS[e.status]].concat(e.groups.map(g=>g.name+" "+g.event)).join(" ")+" "+e.items.map(itemText).join(" ")));
 const uniq=a=>[...new Set(a)];
 function spanLine(e,a,notes){return uniq(a.map(i=>esc(i.n||(notes?"":i.o||""))+(i.x&&(i.d!==e.start||i.x!==e.end)?` (${md(D(i.d))}–${md(D(i.x))})`:"")+(notes&&i.o?` (${esc(i.o)})`:""))).join(", ")}
 function sched(e,its,label){
-  const sp=its.filter(isSpan),dl=its.filter(i=>!isSpan(i));let h=`<div class="lsched">`;
+  its=spaceDays(its);const sp=its.filter(isSpan),dl=its.filter(i=>!isSpan(i));let h=`<div class="lsched">`;
   GROUPS.forEach(([k,l])=>{const a=sp.filter(i=>i.g===k);if(a.length)h+=`<div class="dy"><b>${l}</b><div><span class="it">${spanLine(e,a,true)}</span></div></div>`});
-  uniq(dl.map(i=>i.d)).sort().forEach(d=>{h+=`<div class="dy"><b>${DOW[D(d).getDay()]} ${md(D(d))}</b><div>${dl.filter(i=>i.d===d).map(i=>`<span class="${icl(i)}"><u>${tr(i)}</u>${esc(i.n)}${i.c?" · "+i.c:""}${label?`<em>${GL[i.g]}</em>`:""}${i.p?" (pending)":""}${i.o?`<small>${esc(i.o)}</small>`:""}${i.m?`<small class="mnu">${esc(i.m)}</small>`:""}</span>`).join("")}</div></div>`});
+  uniq(dl.map(i=>i.d)).sort().forEach(d=>{h+=`<div class="dy"><b>${DOW[D(d).getDay()]} ${md(D(d))}</b><div>${dl.filter(i=>i.d===d).map(i=>`<span class="${icl(i)}"><u>${tr(i)}</u>${!label&&i.g==="space"?"Meeting Space: ":""}${esc(i.n)}${i.c?" · "+i.c:""}${label?`<em>${GL[i.g]}</em>`:""}${i.p?" (pending)":""}${i.o?`<small>${esc(i.o)}</small>`:""}</span>`).join("")}</div></div>`});
   return h+"</div>";
 }
 
-function visible(){const[a,b]=bounds();return EVENTS.filter(e=>SHOW.includes(e.camp)&&on.has(e.camp)&&D(e.end)>=a&&D(e.start)<=b&&QT.every(w=>e.hay.includes(w))&&(!WHO_RE||e.items.some(whoHit)))}
+function visible(){const[a,b]=bounds();return EVENTS.concat(typeof IMPEV!=="undefined"?IMPEV:[],typeof INSEV!=="undefined"?INSEV:[],typeof TOUREV!=="undefined"?TOUREV:[],chgEvents()).filter(e=>SHOW.includes(e.camp)&&on.has(e.camp)&&D(e.end)>=a&&D(e.start)<=b&&QT.every(w=>e.hay.includes(w))&&(!WHO_RE||e.items.some(whoHit))).sort((x,y)=>x.start<y.start?-1:x.start>y.start?1:0)}
 function bounds(){let[a,b]=spanDays();if(F.from&&D(F.from)>a)a=D(F.from);if(F.to&&D(F.to)<b)b=D(F.to);return[a,b]}
 function monthsSpan(){
   const[a,b]=bounds();
@@ -380,10 +777,10 @@ function renderCal(){
           const sp=s.cl?[]:its.filter(isSpan);
           GROUPS.forEach(([k,l])=>{const a=sp.filter(i=>i.g===k);if(a.length)x+=`<span class="sp"><b>${l}:</b> ${spanLine(s.e,a,false)}</span>`});
           let cols="";
-          for(let k=s.c0;k<s.c1;k++){const dk=key(add(ws,k-1));cols+=`<span class="day">${its.filter(i=>!isSpan(i)&&i.d===dk).map(i=>`<span class="${icl(i)}"><u>${tm(i.t)}</u>${esc(i.n)}${i.o?`<small>${esc(i.o)}</small>`:""}${i.m?`<small class="mnu">${esc(i.m)}</small>`:""}</span>`).join("")}</span>`}
+          for(let k=s.c0;k<s.c1;k++){const dk=key(add(ws,k-1));cols+=`<span class="day">${its.filter(i=>!isSpan(i)&&i.d===dk).map(i=>`<span class="${icl(i)}"><u>${tm(i.t)}</u>${i.g==="space"?"Meeting Space: ":""}${esc(i.n)}${i.g==="meal"&&i.c?" · "+i.c:""}${i.o?`<small>${esc(i.o)}</small>`:""}</span>`).join("")}</span>`}
           x+=`<span class="its" style="grid-template-columns:repeat(${s.c1-s.c0},minmax(0,1fr))">${cols}</span>`;
         }
-        return `<button class="ev ${s.e.camp} ${s.e.status==="P"?"P":""} ${s.cl?"cl":""} ${s.cr?"cr":""} ${x?"x":""}" style="grid-column:${s.c0}/${s.c1};grid-row:${s.lane}" data-id="${s.e.id}" title="${esc(s.e.title+" · "+s.e.sub+" · "+range(s.e))}"><span class="h"><b>${esc(s.e.title)}</b><span>${esc(s.e.sub)}</span></span>${x}</button>`;
+        return `<button class="ev ${s.e.camp} ${s.e.status==="P"?"P":""} ${s.cl?"cl":""} ${s.cr?"cr":""} ${x?"x":""} ${s.e.imp?"impv":""}" style="grid-column:${s.c0}/${s.c1};grid-row:${s.lane}" ${s.e.imp?'data-imp="'+(s.e.kind||"imp")+'" data-d="'+s.e.start+'"':'data-id="'+s.e.id+'"'} title="${esc(s.e.title+(s.e.att?" ("+s.e.att+" expected)":"")+" · "+subOf(s.e)+" · "+range(s.e))}"><span class="h"><b>${esc(s.e.title)}${s.e.att?` (${s.e.att})`:""}</b><span>${esc(subOf(s.e))}</span></span>${x}</button>`;
       }).join("");
       h+=`<div class="week"><div class="days">${days}</div><div class="lanes">${nums}${bars}</div></div>`;
       ws=add(ws,7);
@@ -400,11 +797,12 @@ function renderList(){
     const lab=det.size>1;
     if(!rows.length)return;
     h+=`<section class="lmonth"><h2>${MONTHS[m0.getMonth()]} ${m0.getFullYear()}</h2>`;
-    rows.forEach(e=>{const its=shown(e);h+=`<div class="li"><button class="row" data-id="${e.id}"><div class="d"><i class="${e.camp}-sw"></i>${range(e)}</div><div class="t">${MASTER?`<em>${CAMPS[e.camp].short}</em>`:""}<b>${esc(e.title)}</b><span>${esc(e.sub)}${e.att?" · "+e.att+" expected":""}</span></div><span class="pill ${e.status}">${e.status==="M"?"Mixed":STATUS[e.status]}</span></button>${its.length?sched(e,its,lab):""}</div>`});
+    rows.forEach(e=>{const its=shown(e);h+=`<div class="li"><button class="row${e.imp?" impr":""}" ${e.imp?'data-imp="'+(e.kind||"imp")+'" data-d="'+e.start+'"':'data-id="'+e.id+'"'}><div class="d"><i class="${e.camp}-sw"></i>${range(e)}</div><div class="t">${MASTER?`<em>${CAMPS[e.camp].short}</em>`:""}<b>${esc(e.title)}</b><span>${esc(subOf(e))}${e.att?" · "+e.att+" expected":""}</span></div><span class="pill ${e.imp?"I":e.status}">${e.imp?(e.kind==="chg"?"Changeover":e.kind==="tour"?"Tour":e.status==="C"?"Done":e.kind==="ins"?"Inservice":"Improvement"):e.status==="M"?"Mixed":STATUS[e.status]}</span></button>${its.length?sched(e,its,lab):""}</div>`});
     h+=`</section>`;
   });
   document.getElementById("lst").innerHTML=h||emptyMsg();
   renderCount(ev.length);
+  renderExtra();
 }
 
 let clickY=0;
@@ -438,14 +836,39 @@ pop.innerHTML=`<div class="pa"><button data-a="all">Show all</button><button dat
 pop.addEventListener("change",e=>{e.target.checked?det.add(e.target.value):det.delete(e.target.value);detChanged()});
 pop.querySelectorAll(".pa button").forEach(b=>b.onclick=()=>{det.clear();if(b.dataset.a==="all")GROUPS.forEach(g=>det.add(g[0]));detChanged()});
 function renderInfo(){document.getElementById("pinfo").textContent=`Camps: ${SHOW.filter(c=>on.has(c)).map(c=>CAMPS[c].short).join(", ")} · Details: ${det.size?GROUPS.filter(g=>det.has(g[0])).map(g=>g[1]).join(", "):"none"} ${F.from||F.to?` · Dates: ${F.from?md(D(F.from))+"/"+D(F.from).getFullYear():"start"} – ${F.to?md(D(F.to))+"/"+D(F.to).getFullYear():"end"}`:""}${WHO?` · Staff: ${WHO}`:""}${F.q?` · Search: \u201c${F.q}\u201d`:""} · Printed ${new Date().toLocaleDateString()}`}
-document.getElementById("pdf").onclick=()=>{showPop(false);document.getElementById("detail").hidden=true;window.print()};
+// Export PDF (fixed Nov 26 2026): the browser's print box is blocked inside the Claude app, so the button saves the current view
+// as a page that opens ready to print (pick "Save as PDF"). Fonts and logo are built into the file. Where saving isn't available
+// (like the public website), it prints straight from the browser as before.
+async function inlineAsset(u){try{const r=await fetch(u);if(!r.ok)return u;const b=await r.blob();return await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=()=>res(u);f.readAsDataURL(b)})}catch(_){return u}}
+async function exportPdf(){
+  showPop(false);document.getElementById("detail").hidden=true;try{renderInfo()}catch(_){}
+  if(!DL){window.print();return}
+  const btn=document.getElementById("pdf"),lab="Export PDF",say=(t,ms)=>{btn.textContent=t;if(ms)setTimeout(()=>{btn.textContent=lab},ms)};
+  btn.disabled=true;say("Preparing…");
+  try{
+    let css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+    for(const u of [...new Set(css.match(/assets\/fonts\/[\w.-]+\.otf/g)||[])])css=css.split(u).join(await inlineAsset(u));
+    const wrap=document.querySelector(".wrap").cloneNode(true);
+    wrap.querySelectorAll(".bar,.who,.who-act,.filters,.pop,.scrim,[hidden]").forEach(n=>n.remove());
+    for(const im of wrap.querySelectorAll("img[src^='assets/']"))im.src=await inlineAsset(im.getAttribute("src"));
+    wrap.querySelectorAll("button").forEach(b=>b.setAttribute("tabindex","-1"));
+    const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crowders Camps Master Calendar · ${md(TODAY)}/${TODAY.getFullYear()}</title><style>${css}\nbody{background:#fff}</style></head><body>${wrap.outerHTML}<script>addEventListener("load",()=>setTimeout(()=>print(),600))<\/script></body></html>`;
+    await DL.save({filename:`Crowders Master Calendar ${key(TODAY)}.html`,data:html});
+    say("Saved · open file to print",5000);
+  }catch(e){
+    if(e&&e.code==="declined")say(lab);else{say(lab);window.print()}
+  }finally{btn.disabled=false}
+}
+document.getElementById("pdf").onclick=exportPdf;
 // When embedded in a website, tell the host page how tall the calendar is (see embed.html).
 if(EMBED&&window.ResizeObserver){const post=()=>parent.postMessage({type:"crowders-calendar-height",height:document.documentElement.scrollHeight},"*");new ResizeObserver(post).observe(document.body)}
 
 let view=(window.innerWidth<640)?"list":"cal";
 try{const v=localStorage.getItem("view");if(v)view=v}catch(_){}
-if(["cal","list"].includes(P.get("view")))view=P.get("view");
-function setView(v){view=v;document.getElementById("cal").hidden=v!=="cal";document.getElementById("lst").hidden=v!=="list";document.getElementById("v-cal").setAttribute("aria-pressed",v==="cal");document.getElementById("v-list").setAttribute("aria-pressed",v==="list");try{localStorage.setItem("view",v)}catch(_){}syncURL()}
+if(["cal","list","week","meals","housing","spaces","chutes","improvements","inservices","interns","tours","open","checks"].includes(P.get("view")))view=P.get("view");
+const VIEWS={cal:["cal","v-cal"],list:["lst","v-list"],week:["wk","v-week"],meals:["meals","v-meals"],housing:["house","v-house"],spaces:["spc","v-space"],chutes:["chu","v-chu"],improvements:["imp","v-imp"],inservices:["ins","v-ins"],interns:["int","v-int"],tours:["tour","v-tour"],open:["open","v-open"],checks:["chk","v-chk"]};
+function setView(v){if(!VIEWS[v])v="cal";view=v;Object.entries(VIEWS).forEach(([k,[box,btn]])=>{document.getElementById(box).hidden=k!==v;document.getElementById(btn).setAttribute("aria-pressed",k===v)});document.querySelector(".filters").hidden=v==="week"||v==="checks"||v==="housing"||v==="spaces"||v==="chutes"||v==="improvements"||v==="inservices"||v==="interns"||v==="tours";if(v==="improvements")startImprovements();if(v==="interns")startInterns();document.querySelector(".srch").hidden=v==="open"||v==="meals";try{localStorage.setItem("view",v)}catch(_){}syncURL()}
+document.getElementById("v-week").onclick=()=>setView("week");document.getElementById("v-open").onclick=()=>setView("open");document.getElementById("v-meals").onclick=()=>setView("meals");document.getElementById("v-house").onclick=()=>setView("housing");document.getElementById("v-space").onclick=()=>setView("spaces");document.getElementById("v-chu").onclick=()=>setView("chutes");document.getElementById("v-imp").onclick=()=>setView("improvements");document.getElementById("v-ins").onclick=()=>setView("inservices");document.getElementById("v-int").onclick=()=>setView("interns");document.getElementById("v-tour").onclick=()=>setView("tours");document.getElementById("v-chk").onclick=()=>setView("checks");
 document.getElementById("v-cal").onclick=()=>setView("cal");
 document.getElementById("v-list").onclick=()=>setView("list");
 function renderAll(){renderLegend();renderCal();renderList();renderInfo();syncURL()}
@@ -542,6 +965,509 @@ function renderWho(){
   const on=W.querySelector('[aria-pressed="true"]');if(on&&W.scrollWidth>W.clientWidth)W.scrollLeft=on.offsetLeft-(W.clientWidth-on.offsetWidth)/2;
 }
 document.getElementById("who").onclick=e=>{const b=e.target.closest("button");if(!b)return;setWho(b.dataset.n);renderWho();applyFilters()};
+
+// ---- Added Nov 2026: This week, Open dates, Checks, and saving a staff member's shifts ----
+const CAP={ridge:400,springs:250,smcc:150};   // beds per camp, from Noah
+const TODAY=new Date(),TK=key(TODAY);
+const inCamps=e=>SHOW.includes(e.camp)&&on.has(e.camp);
+const sw=c=>`<i class="${c}-sw"></i>`;
+const dayLabel=dk=>{const d=D(dk);return DOW[d.getDay()]+" "+md(d)};
+const NAME_RE=NAMES.map(n=>[n,new RegExp("(?<![\\p{L}\\p{N}])"+n.replace(/\.$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+")+"(?![\\p{L}\\p{N}])","u")]);
+const namesIn=i=>{const s=(i.o||"")+(i.g==="poc"?" "+(i.n||""):"");return s?NAME_RE.filter(([,r])=>r.test(s)).map(([n])=>n):[]};
+const mins=s=>{if(!s)return null;const[h,m]=s.split(":").map(Number);return h*60+m};
+const onDay=(e,dk)=>e.start<=dk&&dk<=e.end;
+const timed=i=>!isSpan(i)&&i.t;
+
+// This week: today and the next six days.
+function renderWeek(){
+  let h=`<section class="card"><h2>This week<small>${md(TODAY)} – ${md(add(TODAY,6))}</small></h2><p class="lead">Every group in camp each day, meal counts for the kitchen, activities with their crews, who is working, and who is off. Tap a group for its full schedule, or a name to see that person's shifts.</p>${DL?`<div class="wk-act"><button class="btn" id="wk-save" type="button">Save a printable copy</button><span class="note" id="wk-msg">One page per day, for the kitchen and maintenance shop.</span></div>`:""}</section>`;
+  for(let n=0;n<7;n++){
+    const dk=key(add(TODAY,n)),evs=EVENTS.filter(e=>inCamps(e)&&onDay(e,dk));
+    const ppl=evs.reduce((s,e)=>s+(e.att||0),0);
+    h+=`<section class="card${n===0?" today":""}"><h2>${dayLabel(dk)}<small>${n===0?"Today · ":n===1?"Tomorrow · ":""}${evs.length?`${evs.length} ${evs.length===1?"group":"groups"}${ppl?` · ${ppl} people expected`:""}`:"Nothing booked"}</small></h2>`;
+    const cos=coSlots().filter(x=>x.date===dk&&inCamps({camp:x.camp}));
+    const crewOf=x=>x.turn?` · Crew${turnTime(x.turn[0])?" "+turnTime(x.turn[0]):""}: ${[...new Set(x.turn.flatMap(t=>t.crew.map(c=>c.n)))].map(esc).join(", ")}`:" · Clean team";
+    const coBlk=cos.length?`<div class="blk"><b>Changeover</b>${cos.map(x=>`<p><strong>${CAMPS[x.camp].short}:</strong> ${x.deps.length?`${x.rooms.length} ${x.rooms.length===1?"room":"rooms"} after ${x.deps.map(e=>esc(e.title)).join(", ")}`:"Turnover cleaning"}${x.next?` · ready for ${esc(x.next.title)} ${dayLabel(x.next.start)}`:""}${crewOf(x)}</p>`).join("")}</div>`:"";
+    const offBlk=(OFF[dk]||[]).length?`<div class="blk"><b>Off</b><p>${OFF[dk].map(esc).join(", ")}</p></div>`:"";
+    if(!evs.length){h+=coBlk+offBlk+`</section>`;continue}
+    evs.forEach(e=>{
+      const tg=e.start===e.end?`<span class="tag">Day visit</span>`:e.start===dk?`<span class="tag arr">Arrives</span>`:e.end===dk?`<span class="tag dep">Departs</span>`:`<span class="tag">In camp</span>`;
+      h+=`<button class="erow" data-id="${e.id}">${sw(e.camp)}<span class="t"><b>${esc(e.title)}${e.att?` (${e.att})`:""}</b><span>${MASTER?CAMPS[e.camp].short+" · ":""}${esc(subOf(e))}${e.status!=="C"?" · "+statusLabel(e):""}</span></span>${tg}</button>`;
+    });
+    // Meals: one line per camp; groups eating at the same time are added together.
+    const meals={};
+    evs.forEach(e=>e.items.filter(i=>i.g==="meal"&&i.d===dk).forEach(i=>{const m=(meals[e.camp]??={}),k=(i.t||"99")+"|"+i.n;m[k]=(m[k]||0)+(i.c||0)}));
+    const mc=SHOW.filter(c=>meals[c]);
+    if(mc.length){h+=`<div class="blk"><b>Meals</b>${mc.map(c=>`<p><strong>${CAMPS[c].short}:</strong> ${Object.keys(meals[c]).sort().map(k=>{const[t,nm]=k.split("|");return `${esc(nm)}${t!=="99"?" "+tm(t):""} <span class="num2">${meals[c][k]||"–"}</span>`}).join(" · ")}</p>`).join("")}</div>`}
+    const acts=[];evs.forEach(e=>e.items.filter(i=>i.d===dk&&timed(i)&&(i.g==="act"||i.g==="ops")).forEach(i=>acts.push([e,i])));
+    acts.sort((a,b)=>a[1].t.localeCompare(b[1].t));
+    if(acts.length){h+=`<div class="blk"><b>Activities and shifts</b><div class="acts">${acts.map(([e,i])=>`<p><u>${tr(i)}</u><span>${esc(i.n)} · ${esc(e.title)}${MASTER?" ("+CAMPS[e.camp].short+")":""}</span><span class="${i.o?"who2":"miss"}">${i.o?esc(i.o):"No staff listed"}</span></p>`).join("")}</div></div>`}
+    h+=coBlk;
+    const staff=[...new Set(evs.flatMap(e=>e.items.filter(i=>i.d===dk||(isSpan(i)&&i.d<=dk&&dk<=(i.x||i.d))).flatMap(namesIn)))];
+    if(staff.length){h+=`<div class="blk"><b>Working</b><div class="names">${NAMES.filter(n=>staff.includes(n)).map(n=>`<button type="button" data-who="${esc(n)}">${esc(n)}</button>`).join("")}</div></div>`}
+    h+=offBlk+`</section>`;
+  }
+  document.getElementById("wk").innerHTML=h;
+}
+
+// Open dates: beds still free on each weekend. Day visits don't use beds; an exclusive event books the whole camp.
+function nightLoad(camp,dk){
+  let c=0,p=0,ex=false;const who=[];
+  EVENTS.forEach(e=>{
+    if(e.camp!==camp||e.start===e.end||!(e.start<=dk&&dk<e.end))return;
+    if(/exclusive|buyout/i.test(e.title+" "+e.sub))ex=true;
+    if(e.groups.length){e.groups.forEach(g=>{g.status==="P"?p+=g.att||0:c+=g.att||0})}
+    else if(e.status==="P")p+=e.att||0;else c+=e.att||0;
+    who.push(e);
+  });
+  return{c,p,ex,who};
+}
+const od={size:0,fit:false};
+function renderOpen(){
+  const camps=SHOW.filter(c=>on.has(c)),[,dataEnd]=spanDays();
+  let a=D(F.from&&F.from>TK?F.from:TK),b=F.to?D(F.to):add(TODAY,365);if(b>dataEnd)b=dataEnd;
+  let fri=add(a,(5-a.getDay()+7)%7);
+  if(a.getDay()===6)fri=add(a,-1);
+  let rows="",lastM=-1,shown=0;
+  for(;fri<=b;fri=add(fri,7)){
+    const sat=add(fri,1),fk=key(fri),sk=key(sat);
+    const cells=camps.map(c=>{
+      const f=nightLoad(c,fk),s=nightLoad(c,sk),cap=CAP[c];
+      const pick=(f.c+f.p)>=(s.c+s.p)?f:s,used=pick.c+pick.p,ex=f.ex||s.ex;
+      const open=ex?0:Math.max(0,cap-used);
+      const who=[...new Map([...f.who,...s.who].map(e=>[e.id,e])).values()];
+      const fit=od.size?open>=od.size:null;
+      return{c,cap,open,pick,ex,who,fit};
+    });
+    if(od.size&&od.fit&&!cells.some(x=>x.fit))continue;
+    if(fri.getMonth()!==lastM){lastM=fri.getMonth();rows+=`<tr class="mh"><td colspan="${camps.length+1}">${MONTHS[fri.getMonth()]} ${fri.getFullYear()}</td></tr>`}
+    shown++;
+    rows+=`<tr><td class="wk">Fri ${md(fri)} – Sun ${md(add(fri,2))}</td>${cells.map(x=>`<td class="${x.fit===true?"fit":x.fit===false?"nofit":""}${x.open===0?" full":""}"><div class="cell"><span class="open">${x.ex?"Booked out":x.open===0?"Full":x.open+" open"}${x.ex?"":`<small>of ${x.cap}</small>`}</span><span class="meter"><span class="mc" style="width:${Math.min(100,x.pick.c/x.cap*100)}%"></span><span class="mp" style="width:${Math.min(100-Math.min(100,x.pick.c/x.cap*100),x.pick.p/x.cap*100)}%"></span></span>${x.who.length?`<span class="who3">${x.who.map(e=>esc(e.title)+(e.att?` (${e.att})`:"")+(e.status==="P"?", pending":"")).join("; ")}</span>`:""}</div></td>`).join("")}</tr>`;
+  }
+  const head=`<tr><th>Weekend</th>${camps.map(c=>`<th><i class="${c}-sw"></i>${CAMPS[c].short} · ${CAP[c]} beds</th>`).join("")}</tr>`;
+  document.getElementById("open").innerHTML=`<section class="card"><h2>Open dates<small>Fri and Sat nights · ${md(a)}/${a.getFullYear()} – ${md(b)}/${b.getFullYear()}</small></h2>
+  <p class="lead">Beds left after confirmed and pending groups (pending shows as the striped part of each bar). Day visits don't use beds, and an exclusive booking takes the whole camp. Enter a group size to see which weekends fit. Use From and To above to change the dates; the calendar has bookings through ${md(dataEnd)}/${dataEnd.getFullYear()}.</p>
+  <div class="odc"><label for="od-size">Group size <input type="number" id="od-size" min="1" step="1" inputmode="numeric" placeholder="e.g. 60" value="${od.size||""}"></label><label for="od-fit"><input type="checkbox" id="od-fit"${od.fit?" checked":""}> Only weekends that fit</label></div>
+  ${shown?`<div class="scroll"><table class="od"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`:`<p class="quiet">No weekends in this range have room for ${od.size} people. Try fewer people or a wider date range.</p>`}</section>`;
+  const sz=document.getElementById("od-size"),ft=document.getElementById("od-fit");
+  sz.oninput=()=>{clearTimeout(sz._t);sz._t=setTimeout(()=>{od.size=Math.max(0,parseInt(sz.value,10)||0);renderOpen();document.getElementById("od-size").focus()},350)};
+  ft.onchange=()=>{od.fit=ft.checked;renderOpen()};
+}
+
+// Checks: staffing gaps, double-bookings, rooms booked twice, and pending bookings.
+const STAFFED=/waterfront|giant swing|leap of faith|aerial|xtreme|zip|high ropes|ropes|chutes|paintball|laser tag|archery|bazooka|hydro|pool|mud run|climb|roosters|spots|bucks|change ?over/i;
+function buildChecks(){
+  const horizon=key(add(TODAY,60)),gaps=[],dbl=[],rooms=[],pend=[];
+  const fut=EVENTS.filter(e=>inCamps(e)&&e.end>=TK);
+  // Meals at the same camp and time share one crew, so a meal is covered if any group's meal in that slot lists staff.
+  const fed=new Set();fut.forEach(e=>e.items.forEach(i=>{if(i.g==="meal"&&(i.o||"").trim())fed.add(e.camp+"|"+i.d+"|"+i.t)}));
+  fut.forEach(e=>e.items.forEach(i=>{
+    if(i.d<TK||i.d>horizon||isSpan(i)||(i.o||"").trim())return;
+    if(i.g==="meal"&&fed.has(e.camp+"|"+i.d+"|"+i.t))return;
+    if((i.g==="act"&&STAFFED.test(i.n))||(i.g==="ops"&&STAFFED.test(i.n))||(i.g==="meal"&&i.c))gaps.push({e,i});
+  }));
+  // One person on two things at the same time, or at South Mountain and Ridge/Springs with less than the
+  // hour's drive between them (TRAVEL). Shifts hours apart on the same day are fine.
+  const TRAVEL=60;
+  const byDay={};
+  fut.forEach(e=>e.items.forEach(i=>{if(i.d<TK||isSpan(i))return;namesIn(i).forEach(n=>((byDay[i.d+"|"+n]??=[]).push({e,i})))}));
+  Object.entries(byDay).forEach(([k,list])=>{
+    const[d,n]=k.split("|");
+    for(let x=0;x<list.length;x++)for(let y=x+1;y<list.length;y++){
+      const A=list[x],B=list[y],a0=mins(A.i.t),a1=mins(A.i.e),b0=mins(B.i.t),b1=mins(B.i.e);
+      if(a0==null||b0==null||a1==null||b1==null||a1<=a0||b1<=b0)continue;
+      if(a0<b1&&b0<a1){if(!(A.e===B.e&&A.i.n===B.i.n))dbl.push({d,n,A,B,why:"overlap"});continue}
+      if((A.e.camp==="smcc")!==(B.e.camp==="smcc")){const gap=b0>=a1?b0-a1:a0-b1;if(gap<TRAVEL){const[S,R]=A.e.camp==="smcc"?[A,B]:[B,A];dbl.push({d,n,A:S,B:R,why:"camps",gap})}}
+    }
+  });
+  // The same meeting space or cabin given to two different groups.
+  const sp={};
+  fut.forEach(e=>e.items.forEach(i=>{if((i.g==="space"||i.g==="lodge")&&(i.x||i.d)>=TK)(sp[e.camp+"|"+low(i.n).trim()]??=[]).push({e,i})}));
+  Object.values(sp).forEach(list=>{
+    for(let x=0;x<list.length;x++)for(let y=x+1;y<list.length;y++){
+      const A=list[x],B=list[y];if(A.e===B.e)continue;
+      const a0=A.i.d,a1=A.i.x||A.i.d,b0=B.i.d,b1=B.i.x||B.i.d,am=a1>a0,bm=b1>b0;let hit=false;
+      if(am&&bm)hit=a0<b1&&b0<a1;
+      else if(am||bm){const[M,S]=am?[[a0,a1],b0]:[[b0,b1],a0];hit=S>M[0]&&S<M[1]}
+      else if(a0===b0){const p=mins(A.i.t),q=mins(A.i.e),r=mins(B.i.t),s=mins(B.i.e);hit=(p==null||q==null||r==null||s==null)?true:(p<s&&r<q)}
+      if(hit)rooms.push({A,B,d:a0>b0?a0:b0});
+    }
+  });
+  fut.forEach(e=>{const np=e.groups.length?e.groups.filter(g=>g.status==="P"):[];if(e.status==="P"||np.length)pend.push({e,np,days:Math.round((D(e.start)-D(TK))/864e5)})});
+  const byD=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0;
+  gaps.sort((a,b)=>a.i.d.localeCompare(b.i.d)||(a.i.t||"").localeCompare(b.i.t||""));dbl.sort(byD);rooms.sort(byD);pend.sort((a,b)=>a.e.start.localeCompare(b.e.start));
+  const insv=(typeof insAll==="function"?insAll():[]).filter(r=>r.date&&r.date>=TK&&!r.done&&insRule(r)).filter(r=>{const k=IMP_CAMP[low(r.camp).trim()];return !k||on.has(k)}).sort((a,b)=>a.date<b.date?-1:1);
+  // Overnight groups arriving in the next 3 weeks with no cabin or lodge assigned in CampWise.
+  const nocab=fut.filter(e=>e.start!==e.end&&e.start>=TK&&e.start<=key(add(TODAY,21))&&!e.items.some(i=>i.g==="lodge")).sort((a,b)=>a.start.localeCompare(b.start));
+  return{gaps,dbl,rooms,pend,insv,nocab};
+}
+function renderChecks(){
+  const C=buildChecks(),n=C.gaps.length+C.dbl.length+C.rooms.length+C.insv.length+C.nocab.length;
+  document.getElementById("chk-n").textContent=n?String(n):"";
+  const row=(id,camp,d,body,tag)=>`<button class="crow" data-id="${id}"><span class="d">${sw(camp)}${dayLabel(d)}</span><span class="t">${body}</span>${tag||""}</button>`;
+  const it=(e,i)=>`<b>${esc(i.n)}</b> ${tr(i)} · ${esc(e.title)}${MASTER?" ("+CAMPS[e.camp].short+")":""}`;
+  let h=`<section class="card"><h2>Checks<small>Updated with the calendar</small></h2><p class="lead">Things to fix before they become problems. Tap any line to open that event. Fix the cause in CampWise; the calendar picks it up in the next daily refresh.</p>
+  <div class="odc"><div class="sum">
+  <button type="button" data-go="ck-gaps" class="${C.gaps.length?"hot":""}"><b>${C.gaps.length}</b> staffing gaps</button>
+  <button type="button" data-go="ck-dbl" class="${C.dbl.length?"hot":""}"><b>${C.dbl.length}</b> double-bookings</button>
+  <button type="button" data-go="ck-rooms" class="${C.rooms.length?"hot":""}"><b>${C.rooms.length}</b> rooms booked twice</button>
+  <button type="button" data-go="ck-cab" class="${C.nocab.length?"hot":""}"><b>${C.nocab.length}</b> groups without cabins</button>
+  <button type="button" data-go="ck-ins" class="${C.insv.length?"hot":""}"><b>${C.insv.length}</b> inservice rule breaks</button>
+  <button type="button" data-go="ck-pend"><b>${C.pend.length}</b> pending bookings</button></div></div></section>`;
+  h+=`<section class="card" id="ck-gaps"><h2>Staffing gaps<small>Next 60 days</small></h2><p class="lead">Activities, camp store shifts and meals with nobody listed.</p>${C.gaps.length?C.gaps.map(({e,i})=>row(e.id,e.camp,i.d,it(e,i)+(i.c?` · ${i.c} people`:""),`<span class="tag warn">${i.g==="meal"?"Meal":i.g==="act"?"Activity":"Shift"}</span>`)).join(""):`<p class="quiet">Every activity, shift and meal in the next 60 days has someone listed.</p>`}</section>`;
+  h+=`<section class="card" id="ck-dbl"><h2>Double-bookings</h2><p class="lead">The same person on two things at the same time, or due at South Mountain and Ridge or Springs with less than an hour to drive between them. Shifts hours apart on the same day aren't flagged.</p>${C.dbl.length?C.dbl.map(x=>row(x.A.e.id,x.A.e.camp,x.d,`<b>${esc(x.n)}</b>${x.why==="camps"?" has "+(x.gap?x.gap+" minutes":"no time")+" to get between South Mountain and "+CAMPS[x.B.e.camp].short:" is on two things at once"}<span>${it(x.A.e,x.A.i).replace(/<\/?b>/g,"")} and ${it(x.B.e,x.B.i).replace(/<\/?b>/g,"")}</span>`,`<span class="tag bad">${x.why==="camps"?"Tight travel":"Overlap"}</span>`)).join(""):`<p class="quiet">Nobody is booked in two places.</p>`}</section>`;
+  h+=`<section class="card" id="ck-rooms"><h2>Rooms booked twice</h2><p class="lead">The same meeting space or cabin given to two groups at the same time.</p>${C.rooms.length?C.rooms.map(x=>row(x.A.e.id,x.A.e.camp,x.d,`<b>${esc(x.A.i.n)}</b><span>${esc(x.A.e.title)} (${range(x.A.e)}) and ${esc(x.B.e.title)} (${range(x.B.e)})</span>`,`<span class="tag bad">${GL[x.A.i.g]}</span>`)).join(""):`<p class="quiet">No meeting space or cabin is double-booked.</p>`}</section>`;
+  h+=`<section class="card" id="ck-cab"><h2>Groups without cabins<small>Next 3 weeks</small></h2><p class="lead">Overnight groups arriving soon with no cabin or lodge assigned in CampWise. Assign housing there and the Housing board fills in on the next daily refresh.</p>${C.nocab.length?C.nocab.map(e=>{const days=Math.round((D(e.start)-D(TK))/864e5);return row(e.id,e.camp,e.start,`<b>${esc(e.title)}</b>${e.att?` (${e.att})`:""} · ${esc(e.sub)}<span>${range(e)} · ${days<=0?"arrives today":days===1?"arrives tomorrow":"arrives in "+days+" days"}</span>`,`<span class="tag ${days<=7?"bad":"warn"}">No cabins</span>`)}).join(""):`<p class="quiet">Every overnight group in the next 3 weeks has housing assigned.</p>`}</section>`;
+  h+=`<section class="card" id="ck-ins"><h2>Inservice rule breaks</h2><p class="lead">No inservices on Mondays, Thursday mornings, or Fridays. Move these to a Tuesday or Wednesday in the Inservices sheet or on the staff Google Calendar.</p>${C.insv.length?C.insv.map(r=>`<button class="crow" data-imp="ins"><span class="d"><i class="conf-n"></i>${dayLabel(r.date)}</span><span class="t"><b>${esc(r.topic)}</b>${r.t?" "+tr(r):""}<span>${esc(r.camp||"All camps")}${r.gcal?" · staff Google Calendar":" · Inservices sheet"}</span></span><span class="tag bad">${insRule(r).replace("No inservices on ","")}</span></button>`).join(""):`<p class="quiet">Every upcoming inservice follows the rule.</p>`}</section>`;
+  h+=`<section class="card" id="ck-pend"><h2>Pending bookings</h2><p class="lead">Groups that haven't confirmed yet, soonest first. Anything starting within 60 days is flagged.</p>${C.pend.length?C.pend.map(({e,np,days})=>row(e.id,e.camp,e.start,`<b>${esc(e.title)}</b>${e.att?` (${e.att})`:""} · ${esc(e.sub)}<span>${np.length?np.map(g=>esc(g.name)).join(", ")+" pending":"Not confirmed"} · ${days<=0?"in camp now":days===1?"starts tomorrow":"starts in "+days+" days"}</span>`,days<=60?`<span class="tag warn">Soon</span>`:"")).join(""):`<p class="quiet">Every upcoming booking is confirmed.</p>`}</section>`;
+  document.getElementById("chk").innerHTML=h;
+}
+document.addEventListener("click",ev=>{
+  const g=ev.target.closest("[data-go]");if(g){document.getElementById(g.dataset.go)?.scrollIntoView({behavior:"smooth",block:"start"});return}
+  const w=ev.target.closest("[data-who]");if(w){setWho(w.dataset.who);renderWho();setView("cal");applyFilters();window.scrollTo({top:0,behavior:"smooth"})}
+});
+function renderExtra(){renderWeek();renderOpen();renderChecks();renderMeals();renderHousing();renderSpaces();renderChutes();renderImprovements();renderInservices();renderInterns();renderTours();renderWhoAct()}
+
+// Save a staff member's upcoming shifts as a file Google Calendar can import.
+let DL=null;
+function shiftRows(){
+  const q=s=>`"${String(s).replace(/"/g,'""')}"`,us=dk=>{const[y,m,d]=dk.split("-");return `${m}/${d}/${y}`};
+  const t12=s=>{let[h,m]=s.split(":").map(Number);const ap=h<12?"AM":"PM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`};
+  const out=[["Subject","Start Date","Start Time","End Date","End Time","All Day Event","Description","Location"]];
+  EVENTS.filter(e=>inCamps(e)&&e.end>=TK).forEach(e=>e.items.filter(whoHit).forEach(i=>{
+    if((i.x||i.d)<TK)return;
+    const subj=`${i.g==="poc"?"Point of contact":i.n} – ${e.title}`,desc=[e.sub,i.o].filter(Boolean).join(" · "),loc=CAMPS[e.camp].name;
+    if(isSpan(i)){const end=i.x||i.d;out.push([subj,us(i.d),"",us(end),"","True",desc,loc])}
+    else{const m=Math.min(mins(i.t)+60,23*60+59),et=i.e&&i.e>i.t?i.e:String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");out.push([subj,us(i.d),t12(i.t),us(i.d),t12(et),"False",desc,loc])}
+  }));
+  return out.map(r=>r.map(q).join(",")).join("\r\n");
+}
+function renderWhoAct(){
+  const A=document.getElementById("who-act");
+  if(!WHO||!DL){A.hidden=true;return}
+  A.hidden=false;
+  A.innerHTML=`<button class="btn" id="who-dl" type="button">Save ${esc(WHO)}\u2019s shifts for Google Calendar</button><span class="note" id="who-msg">Upcoming shifts at the camps you have selected.</span>`;
+  document.getElementById("who-dl").onclick=async()=>{
+    const msg=document.getElementById("who-msg"),csv=shiftRows(),n=csv.split("\r\n").length-1;
+    if(!n){msg.textContent=`${WHO} has no upcoming shifts at the selected camps.`;return}
+    try{await DL.save({filename:`Crowders shifts - ${WHO.replace(/[^\w ]/g,"")}.csv`,data:csv});msg.textContent=`Saved ${n} ${n===1?"shift":"shifts"}. In Google Calendar, open Settings, then Import & export, and import the file.`}
+    catch(err){msg.textContent=err&&err.code==="declined"?"Not saved.":err&&err.code==="rate_limited"?"Another save is still open. Try again in a moment.":"Saving isn't available here."}
+  };
+}
+window.claude?.use?.("downloads").then(d=>{DL=d;renderWhoAct();renderWeek()}).catch(()=>{});
+
+// Meals: kitchen counts per day and camp. Groups eating at the same camp, meal and time are added together.
+function renderMeals(){
+  const camps=SHOW.filter(c=>on.has(c)),deflt=!F.from&&!F.to;
+  const a=F.from?D(F.from):TODAY,b=F.to?D(F.to):add(TODAY,30);
+  const days={};
+  EVENTS.forEach(e=>{if(!camps.includes(e.camp))return;e.items.forEach(i=>{
+    if(i.g!=="meal"||!i.d||D(i.d)<a||D(i.d)>b)return;
+    const slot=((days[i.d]??={})[e.camp]??={}),k=(i.t||"99:99")+"|"+i.n;
+    const s=(slot[k]??={n:i.n,t:i.t,c:0,groups:[],pend:false});
+    s.c+=i.c||0;s.groups.push(e.title+(i.c?` (${i.c})`:""));if(e.status==="P"||i.p)s.pend=true;
+  })});
+  const keys=Object.keys(days).sort();
+  const tot={};camps.forEach(c=>tot[c]=0);
+  let rows="",lastM="";
+  keys.forEach(dk=>{
+    const m=dk.slice(0,7);if(m!==lastM){lastM=m;const d=D(dk);rows+=`<tr class="mh"><td colspan="${camps.length+2}">${MONTHS[d.getMonth()]} ${d.getFullYear()}</td></tr>`}
+    let dayTot=0;
+    const cells=camps.map(c=>{
+      const sl=days[dk][c];if(!sl)return `<td></td>`;
+      return `<td><div class="ml">${Object.keys(sl).sort().map(k=>{const s=sl[k];dayTot+=s.c;tot[c]+=s.c;return `<span class="${s.pend?"pend":""}" title="${esc(s.groups.join(", "))}">${esc(s.n)} <b>${s.c||"–"}</b><small>${s.t&&s.t!=="99:99"?tm(s.t):""}${s.groups.length>1?` · ${s.groups.length} groups`:""}</small></span>`}).join("")}</div></td>`;
+    }).join("");
+    rows+=`<tr${dk===TK?' class="tdy"':""}><td class="wk">${dayLabel(dk)}</td>${cells}<td class="mt">${dayTot||"–"}</td></tr>`;
+  });
+  const all=camps.reduce((s,c)=>s+tot[c],0);
+  document.getElementById("meals").innerHTML=`<section class="card"><h2>Meals<small>${md(a)}/${a.getFullYear()} – ${md(b)}/${b.getFullYear()}${deflt?" · next 30 days":""}</small></h2>
+  <p class="lead">Meal counts for the kitchen. Groups eating at the same camp and time are added together; hover a count to see which groups. Italic counts include a group that hasn't confirmed. Use From and To above for other dates, such as a whole summer.</p>
+  ${keys.length?`<div class="odc"><div class="sum">${camps.map(c=>`<span class="mtot">${sw(c)}${CAMPS[c].short} <b>${tot[c].toLocaleString()}</b></span>`).join("")}<span class="mtot">All camps <b>${all.toLocaleString()}</b> meals</span></div></div>
+  <div class="scroll"><table class="od ms"><thead><tr><th>Day</th>${camps.map(c=>`<th><i class="${c}-sw"></i>${CAMPS[c].short}</th>`).join("")}<th>Day total</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<p class="quiet">No meals are booked in these dates.</p>`}</section>`;
+}
+
+// Housing: every cabin at each camp for one night, from the camps' housing templates (Nov 2026).
+// Names match how cabins are booked in CampWise; "rule" is the area's boys/girls rule.
+const HOUSING={
+ ridge:[
+  {area:"Dorms",rule:"Whole area all boys or all girls",cabins:[["Dorm 1",22,"Bathhouse"],["Dorm 2",20,"Bathhouse"],["Dorm 3",24,"Bathhouse"]]},
+  {area:"Lakeview",rule:"Whole area all boys or all girls",cabins:[["Lakeview Cabin 1",10,"Bathhouse"],["Lakeview Cabin 2",12,"Bathhouse"],["Lakeview Cabin 3",10,"Bathhouse"],["Lakeview Cabin 4",8,"Bathhouse"],["Lakeview Cabin 5",12,"Bathhouse"],["Lakeview Cabin 6",16,"Bathhouse"],["Lakeview Cabin 7",12,"Bathhouse"],["Lakeview Cabin 8",10,"Bathhouse"],["Lakeview Cabin 9",11,"Bathhouse"]]},
+  {area:"Treehouse",rule:"Whole area all boys or all girls",cabins:[["Treehouse Cabin 12",10,"Bathhouse"],["Treehouse Cabin 13",12,"Bathhouse"],["Treehouse Cabin 14",12,"Bathhouse"],["Treehouse Cabin 15",9,"Bathhouse"],["Treehouse Cabin 16",12,"Bathhouse"]]},
+  {area:"Bunkhouses",rule:"Whole area all boys or all girls",cabins:[["Bunkhouse 1",30,"Bathhouse"],["Bunkhouse 2",30,"Bathhouse"],["Bunkhouse 3",30,"Bathhouse"],["Bunkhouse 5",4,"Private bathroom"]]},
+  {area:"Additional cabins",rule:"",cabins:[["Lakeview Cabin 10",10,"Private bathroom"],["Lakeview Cabin 11 (ADA)",12,"Private bathroom · ADA"]]},
+  {area:"Overlook",rule:"Each cabin all boys or all girls",cabins:[["Overlook 1",3,"Private bathroom · family cabin"],["Overlook 2",4,"Private bathroom"],["Overlook 3",4,"Private bathroom"],["Overlook 4",4,"Private bathroom"]]},
+  {area:"Apartments",rule:"",cabins:[["Office Apartment 1",4,"Private bathroom"],["Office Apartment 2",6,"Private bathroom"]]},
+  {area:"Creekside Apartments",rule:"Each apartment all boys or all girls",cabins:[["Creekside Apartment 1",4,"Private bathroom",1],["Creekside Apartment 2",4,"Private bathroom"],["Creekside Apartment 3",4,"Private bathroom"],["Creekside Apartment 4",4,"Private bathroom"],["Creekside Apartment 5",4,"Private bathroom"],["Creekside Apartment 6",4,"Private bathroom"],["Creekside Apartment 7",4,"Private bathroom"],["Creekside Apartment 8",4,"Private bathroom",1]]},
+  {area:"Overflow (groups of 300+)",rule:"Whole area all boys or all girls",cabins:[["Treehouse Cabin 17",24,"Bathhouse"],["Treehouse Cabin 18",24,"Bathhouse"],["Treehouse Cabin 19",24,"Bathhouse"],["Cabin 20",24,"Bathrooms outside Creekside"]]}],
+ springs:[
+  {area:"Camp Rocks Trail (lower)",rule:"Any gender per cabin",cabins:[["Cabin 30",16,"Bathroom inside"],["Cabin 31",16,"Bathroom inside"],["Cabin 32",16,"Bathroom inside"],["Cabin 33",16,"Bathroom inside"],["Cabin 34",16,"Bathroom inside"],["Cabin 35",16,"Bathroom inside"]]},
+  {area:"Camp Rocks Trail (upper)",rule:"Any gender per cabin",cabins:[["Cabin 13",16,"Bathroom inside"],["Cabin 14",16,"Bathroom inside"],["Cabin 15",16,"Bathroom inside"],["Cabin 16",16,"Bathroom inside"],["Cabin 17",16,"Bathroom inside"],["Cabin 18",16,"Bathroom inside"]]},
+  {area:"Leader cabins",rule:"Recommended for leaders",cabins:[["Cabin 428",9,"Bathroom inside"],["Cabin 430",9,"Bathroom inside"],["Cabin 432 (ADA)",6,"Bathroom inside · ADA"],["Cabin 434 (ADA)",6,"Bathroom inside · ADA"]]},
+  {area:"Hillside",rule:"Any gender per cabin",cabins:[["Hillside Cabin 1",20,"Bathroom inside · ADA"],["Hillside Cabin 2",20,"Bathroom inside · ADA"]]}],
+ smcc:[
+  {area:"Cabins",rule:"",cabins:[["Cabin 1",10,"Bathhouse"],["Cabin 2",10,"Bathhouse"],["Cabin 3",10,"Bathhouse"],["Cabin 4",10,"Bathhouse"],["Cabin 5",10,"Bathhouse"]]},
+  {area:"Lodges",rule:"",cabins:[["Pritchard Lodge Left",18,"Bathrooms in back"],["Pritchard Lodge Right",18,"Bathrooms in back"],["Elli Will Lodge Left",18,"Bathrooms in back"],["Elli Will Lodge Right",18,"Bathrooms in back"],["Dewey Fern Left",16,"Bathrooms in back"],["Dewey Fern Right",16,"Bathrooms in back"]]},
+  {area:"Pastoral",rule:"Only for pastoral reflection",cabins:[["GloryLand Cabin",2,"Queen + pull-out"]]}]
+};
+const HKEY=s=>low(s).replace(/\(ada\)/g,"").replace(/\s+/g," ").trim();
+const sexOf=o=>{o=low(o);return /\b(boys?|male|men|guys)\b/.test(o)?"Boys":/\b(girls?|female|women|ladies)\b/.test(o)?"Girls":/\b(leaders?|adults?|chaperones?|staff)\b/.test(o)?"Leaders":""};
+const TINTS=["t1","t2","t3","t4","t5","t6"];
+let hNight=null,hTo=null;
+function overnightOn(camp,dk){return EVENTS.filter(e=>e.camp===camp&&e.start!==e.end&&e.start<=dk&&dk<e.end)}
+function lodgingOn(camp,dk){
+  const out=[];
+  EVENTS.forEach(e=>{if(e.camp!==camp)return;e.items.forEach(i=>{if(i.g!=="lodge"||/bathroom/i.test(i.n))return;const end=i.x||e.end;if(i.d<=dk&&dk<(end>i.d?end:key(add(D(i.d),1))))out.push({e,i})})});
+  return out;
+}
+function nextBookedNight(from){for(let n=1;n<400;n++){const dk=key(add(D(from),n));if(SHOW.some(c=>on.has(c)&&overnightOn(c,dk).length))return dk}return null}
+function renderHousing(){
+  if(!hNight){hNight=SHOW.some(c=>on.has(c)&&overnightOn(c,TK).length)?TK:(nextBookedNight(TK)||TK)}
+  const dk=hNight,camps=SHOW.filter(c=>on.has(c)),dn=D(dk);
+  let h=`<section class="card"><h2>Housing<small>${hMode!=="co"&&hLen()?`Nights of ${dayLabel(dk)}/${dn.getFullYear()} – ${dayLabel(hTo)}/${D(hTo).getFullYear()} · ${hLen()+1} nights`:`Night of ${DOW[dn.getDay()]} ${md(dn)}/${dn.getFullYear()}`}</small></h2>
+  <p class="lead">Every cabin at each camp for the nights you pick, with the group staying in it. Pick one night for the cabin board, or a From and To for a grid of every night. Cabin lists and bed counts come from the camps' housing templates; assignments come from CampWise. Tap a booked cabin to open that group.</p>
+  <div class="odc"><div class="seg hm" role="group" aria-label="Housing view"><button type="button" data-hm="board" aria-pressed="${hMode==="board"}">Cabin board</button><button type="button" data-hm="co" aria-pressed="${hMode==="co"}">Changeover</button></div></div>
+  <div class="odc hnav"><button class="btn" type="button" data-hn="-1" aria-label="Earlier nights">‹ Prev</button><label for="h-date">${hMode==="co"?"Starting":"From"} <input type="date" id="h-date" value="${dk}"></label>${hMode==="co"?"":`<label for="h-to">To <input type="date" id="h-to" value="${hTo||dk}" min="${dk}"></label>`}<button class="btn" type="button" data-hn="1" aria-label="Later nights">Next ›</button></div>
+  <div class="odc"><button class="lnk" type="button" data-hr="0">Tonight</button>${hMode==="co"?"":`<button class="lnk" type="button" data-hr="6">This week</button><button class="lnk" type="button" data-hr="29">Next 30 nights</button>`}<button class="lnk" type="button" data-hn="next">Next booked night</button></div></section>`;
+  if(hMode==="co"){document.getElementById("house").innerHTML=h.replace("Night of ","Starting ")+renderChangeover();hBind();return}
+  if(hLen()){document.getElementById("house").innerHTML=h+housingRange(camps,dk,hTo);hBind();return}
+  camps.forEach(c=>{
+    const evs=overnightOn(c,dk),lod=lodgingOn(c,dk),byCab={},tint={};
+    evs.forEach((e,n)=>tint[e.id]=TINTS[n%TINTS.length]);
+    lod.forEach(x=>{(byCab[HKEY(x.i.n)]??=[]).push(x);if(tint[x.e.id]==null)tint[x.e.id]=TINTS[Object.keys(tint).length%TINTS.length]});
+    const known=new Set();let beds=0,used=0;
+    const ppl=evs.reduce((s,e)=>s+(e.att||0),0);
+    const areas=HOUSING[c].map(a=>{
+      const sexes=new Set();
+      const tiles=a.cabins.map(([nm,b,bath,off])=>{
+        known.add(HKEY(nm));const occ=byCab[HKEY(nm)]||[];if(!off)beds+=b;if(occ.length)used+=b;
+        occ.forEach(x=>{const s=sexOf(x.i.o);if(s==="Boys"||s==="Girls")sexes.add(s)});
+        if(off)return `<div class="cab off"><b>${esc(nm)}</b><span>${b} beds · ${esc(bath)}</span><em>Offline</em></div>`;
+        if(!occ.length)return `<div class="cab"><b>${esc(nm)}</b><span>${b} beds · ${esc(bath)}</span><em class="free">Open</em></div>`;
+        const x=occ[0],s=sexOf(x.i.o);
+        return `<button type="button" class="cab bk ${tint[x.e.id]}${occ.length>1?" dup":""}" data-id="${x.e.id}"><b>${esc(nm)}</b><span>${b} beds · ${esc(bath)}</span><em>${esc(x.e.title)}${s?` · ${s}`:""}</em>${x.i.auto?`<small>Auto-assigned</small>`:x.i.o&&!/^\d+$/.test(x.i.o.trim())?`<small>${esc(x.i.o)}</small>`:""}${occ.length>1?`<small class="miss">Also booked: ${occ.slice(1).map(y=>esc(y.e.title)).join(", ")}</small>`:""}</button>`;
+      }).join("");
+      const mixed=sexes.size>1&&/whole area/i.test(a.rule);
+      return `<div class="area"><div class="ah"><b>${esc(a.area)}</b>${a.rule?`<span>${esc(a.rule)}</span>`:""}${mixed?`<span class="tag bad">Boys and girls both here</span>`:""}</div><div class="cabs">${tiles}</div></div>`;
+    }).join("");
+    const other=lod.filter(x=>!known.has(HKEY(x.i.n)));
+    const housed=new Set(lod.map(x=>x.e.id)),unhoused=evs.filter(e=>!housed.has(e.id));
+    h+=`<section class="card hc"><h2>${sw(c)}${CAMPS[c].name}<small>${evs.length?`${evs.length} ${evs.length===1?"group":"groups"} · ${ppl} people expected · `:"No overnight groups · "}${used} of ${beds} beds assigned</small></h2>
+    ${evs.length?`<div class="blk"><b>Staying tonight</b><div class="names">${evs.map(e=>`<button type="button" class="gchip ${tint[e.id]}" data-id="${e.id}">${esc(e.title)}${e.att?` (${e.att})`:""}</button>`).join("")}</div>${unhoused.length?`<p class="miss">No cabins assigned yet: ${unhoused.map(e=>esc(e.title)+(e.att?` (${e.att})`:"")).join(", ")}</p>`:""}</div>`:""}
+    ${areas}${other.length?`<div class="area"><div class="ah"><b>Other lodging</b><span>Booked in CampWise but not on the housing template</span></div><div class="cabs">${other.map(x=>`<button type="button" class="cab bk ${tint[x.e.id]}" data-id="${x.e.id}"><b>${esc(x.i.n)}</b><em>${esc(x.e.title)}</em>${x.i.o?`<small>${esc(x.i.o)}</small>`:""}</button>`).join("")}</div></div>`:""}</section>`;
+  });
+  document.getElementById("house").innerHTML=h;
+  hBind();
+}
+document.addEventListener("click",ev=>{const m=ev.target.closest("[data-hm]");if(m){hMode=m.dataset.hm;renderHousing();return}const b=ev.target.closest("[data-hn]");if(!b)return;const v=b.dataset.hn;
+  {const n=hLen();if(v==="today")hNight=TK;else if(v==="next")hNight=nextBookedNight(hNight)||hNight;else hNight=key(add(D(hNight),(+v)*(n+1)));hTo=n?key(add(D(hNight),n)):null}renderHousing()});
+
+// Housing From/To (Evan, Nov 2026): more than one night shows a grid, one row per cabin and one column per night.
+function hLen(){return hTo&&hTo>hNight?Math.round((D(hTo)-D(hNight))/864e5):0}
+function hBind(){const f=document.getElementById("h-date"),t=document.getElementById("h-to"),ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
+  if(f)f.onchange=()=>{if(!ok(f.value))return;const n=hLen();hNight=f.value;hTo=n?key(add(D(hNight),n)):null;renderHousing()};
+  if(t)t.onchange=()=>{if(!ok(t.value))return;hTo=t.value>hNight?t.value:null;if(hTo&&hLen()>61)hTo=key(add(D(hNight),61));renderHousing()}}
+function housingRange(camps,from,to){
+  const nights=[];for(let d=D(from);key(d)<=to;d=add(d,1))nights.push(key(d));
+  return camps.map(c=>{
+    const tint={},stay=new Map(),cells={},tt=e=>{if(tint[e.id]==null)tint[e.id]=TINTS[Object.keys(tint).length%TINTS.length]};
+    nights.forEach(dk=>{overnightOn(c,dk).forEach(e=>{stay.set(e.id,e);tt(e)});lodgingOn(c,dk).forEach(x=>{const a=(cells[HKEY(x.i.n)+"|"+dk]??=[]);if(!a.some(y=>y.e===x.e))a.push(x);stay.set(x.e.id,x.e);tt(x.e)})});
+    const head=`<tr><th>Cabin</th>${nights.map(dk=>`<th>${dayLabel(dk)}</th>`).join("")}</tr>`;
+    const rows=HOUSING[c].map(a=>`<tr class="mh"><td colspan="${nights.length+1}">${esc(a.area)}${a.rule?`<small>${esc(a.rule)}</small>`:""}</td></tr>`+a.cabins.map(([nm,b,bath,off])=>`<tr><td class="sn">${esc(nm)}<small>${b} beds · ${esc(bath)}</small></td>${nights.map(dk=>{
+      if(off)return `<td class="free">Offline</td>`;const occ=cells[HKEY(nm)+"|"+dk]||[];if(!occ.length)return `<td class="free">Open</td>`;
+      return `<td class="bk">${occ.map(x=>{const s=sexOf(x.i.o);return `<button type="button" class="sb ${tint[x.e.id]}${occ.length>1?" dup":""}" data-id="${x.e.id}">${esc(x.e.title)}${s?`<small>${s}</small>`:""}${occ.length>1?`<small class="miss">Double-booked</small>`:""}</button>`}).join("")}</td>`}).join("")}</tr>`).join("")).join("");
+    const groups=[...stay.values()].sort((p,q)=>p.start.localeCompare(q.start)),housed=new Set(Object.values(cells).flat().map(x=>x.e.id)),un=groups.filter(e=>!housed.has(e.id));
+    return `<section class="card hc"><h2>${sw(c)}${CAMPS[c].name}<small>${groups.length?`${groups.length} ${groups.length===1?"group":"groups"} staying in these dates`:"No overnight groups in these dates"}</small></h2>${groups.length?`<div class="blk"><b>Staying</b><div class="names">${groups.map(e=>`<button type="button" class="gchip ${tint[e.id]}" data-id="${e.id}">${esc(e.title)}${e.att?` (${e.att})`:""} · ${range(e)}</button>`).join("")}</div>${un.length?`<p class="miss">No cabins assigned yet: ${un.map(e=>esc(e.title)+(e.att?` (${e.att})`:"")).join(", ")}</p>`:""}</div>`:""}<div class="scroll"><table class="od spt"><thead>${head}</thead><tbody>${rows}</tbody></table></div></section>`;
+  }).join("");
+}
+document.addEventListener("click",ev=>{const r=ev.target.closest("[data-hr]");if(!r)return;hNight=TK;hTo=+r.dataset.hr?key(add(TODAY,+r.dataset.hr)):null;renderHousing()});
+
+// Changeover: cabins and spaces to turn over on each departure day, who comes in next, and the clean team from CampWise.
+let hMode="board";
+const CLEAN=/change ?over|cabin cleaning|clean ?up/i;
+function nextIn(camp,cab,dk,exceptId){
+  let best=null;
+  EVENTS.forEach(e=>{if(e.camp!==camp||e.id===exceptId)return;e.items.forEach(i=>{if((i.g==="lodge"||i.g==="space")&&HKEY(i.n)===cab&&i.d>=dk&&(!best||i.d<best.i.d))best={e,i}})});
+  return best;
+}
+// Clean team (all camps), set by Noah Nov 2026. Ridge and Springs: changeover the Monday after a group leaves,
+// or right after they leave when the next group arrives before that Monday. South Mountain: before the next group arrives.
+const CLEAN_TEAM=["Abi","Paetyn","Eli","Cole","Zach","Evan","London","Noah O","Kayla","Justin B"];
+function changeoverSlots(){
+  const out={};
+  EVENTS.forEach(e=>{
+    if(e.start===e.end||e.end<TK)return;const c=e.camp,dep=e.end;
+    const nexts=EVENTS.filter(x=>x.camp===c&&x!==e&&x.start>=dep&&!(x.start===dep&&x.end===dep&&false)).sort((p,q)=>p.start<q.start?-1:p.start>q.start?1:0);
+    const next=nexts.find(x=>x.start>dep||(x.start===dep&&x.end>=dep&&x.start!==x.end))||nexts[0]||null;
+    let date,kind;
+    if(c==="smcc"){kind="pre";date=next?(next.start>key(add(D(dep),1))?key(add(D(next.start),-1)):dep):dep}
+    else{const dow=D(dep).getDay(),mon=key(add(D(dep),dow===1?0:(8-dow)%7||7));
+      if(next&&next.start<=mon){kind="mid";date=dep}else{kind="mon";date=mon}}
+    const k=c+"|"+date+"|"+kind,s=(out[k]??={camp:c,date,kind,deps:[],rooms:[],next:null,nextT:"",crew:[]});
+    s.deps.push(e);
+    e.items.filter(i=>(i.g==="lodge"&&!/bathroom/i.test(i.n))||i.g==="space").forEach(i=>{if(!s.rooms.some(r=>r.n===i.n))s.rooms.push({n:i.n,g:i.g,from:e.title})});
+    if(next&&(!s.next||next.start<s.next.start)){s.next=next;const a=next.items.find(i=>i.g==="arr"&&i.d===next.start&&/arriv/i.test(i.n));s.nextT=a?a.t:""}
+  });
+  Object.values(out).forEach(s=>{EVENTS.forEach(e=>{if(e.camp===s.camp)e.items.forEach(i=>{if(i.d===s.date&&CLEAN.test(i.n))s.crew.push({e,i})})});s.rooms.sort((a,b)=>a.g===b.g?a.n.localeCompare(b.n,undefined,{numeric:true}):a.g==="lodge"?-1:1)});
+  return Object.values(out);
+}
+// Turnover crews from the staff Google Calendar (TURN, filled in the private part below) join the changeover
+// for the same camp within 2 days, and move that card to the day the crew is actually cleaning.
+function coSlots(){
+  const all=changeoverSlots();
+  (TURN||[]).forEach(t=>{let best=null,bd=3;all.forEach(s=>{if(s.camp!==t.camp)return;const d=Math.abs((D(s.date)-D(t.date))/864e5);if(d<bd){bd=d;best=s}});
+    if(best){(best.turn??=[]).push(t);best.date=t.date}else all.push({camp:t.camp,date:t.date,kind:"crew",deps:[],rooms:[],next:null,nextT:"",crew:[],turn:[t]})});
+  return all;
+}
+// Changeovers on the Calendar and List views: one entry per camp and day, same dates as Housing, Changeover. Tap one to open it there.
+function chgEvents(){
+  let sl;try{sl=coSlots()}catch(_){sl=changeoverSlots()}
+  return sl.map((s,n)=>{const deps=s.deps.map(e=>e.title).join(", "),r=s.rooms.length;
+    return {imp:true,kind:"chg",ix:n,camp:s.camp,title:"Changeover",sub:(r?r+" "+(r===1?"room":"rooms"):"Turnover crew")+(deps?" after "+deps:""),start:s.date,end:s.date,status:"C",att:0,groups:[],items:[],hay:low("changeover change over turnover clean team cleaning "+deps+" "+CAMPS[s.camp].name+" "+CAMPS[s.camp].short)}});
+}
+document.addEventListener("click",ev=>{const t=ev.target.closest('[data-imp="chg"]');if(!t)return;hMode="co";hNight=t.dataset.d||TK;setView("housing");renderHousing();window.scrollTo({top:0,behavior:"smooth"})});
+const turnTime=t=>t.t?tm(t.t)+(t.te&&t.te!==t.t?"–"+tm(t.te):""):"";
+function turnBlk(s){return s.turn.map(t=>`<div class="blk"><b>Turnover crew${turnTime(t)?" · "+turnTime(t):""}</b>${t.note?`<p>${esc(t.note)}</p>`:""}<div class="acts">${t.crew.map(c=>`<p><u>${esc(c.n)}</u><span>${esc(c.rooms)}</span></p>`).join("")}</div>${t.link?`<p class="note"><a href="${esc(t.link)}" target="_blank" rel="noopener">Open on the staff Google Calendar</a></p>`:""}</div>`).join("")}
+function renderChangeover(){
+  const camps=SHOW.filter(c=>on.has(c)),start=hNight,end=key(add(D(start),13));
+  const slots=coSlots().filter(s=>camps.includes(s.camp)&&s.date>=start&&s.date<=end);
+  if(!slots.length)return `<section class="card"><p class="quiet" style="padding-top:16px">No changeovers in the two weeks from ${md(D(start))}.</p></section>`;
+  const byDay={};slots.forEach(s=>(byDay[s.date]??=[]).push(s));
+  return Object.keys(byDay).sort().map(dk=>`<section class="card hc"><h2>${dayLabel(dk)}<small>${dk===TK?"Today · ":""}Changeover</small></h2>${byDay[dk].map(s=>{
+    const tag=s.kind==="crew"?`<span class="tag">Turnover</span>`:s.kind==="mon"?`<span class="tag">Monday changeover</span>`:s.kind==="mid"?`<span class="tag warn">Between groups</span>`:`<span class="tag">Before next group</span>`;
+    const win=s.kind==="crew"?"From the staff Google Calendar":s.next?`${s.kind==="mid"||s.camp==="smcc"?"Must be ready by ":"Next group: "}${esc(s.next.title)} ${dayLabel(s.next.start)}${s.nextT?" "+tm(s.nextT):""}`:"No group booked next yet";
+    let b=`<div class="area"><div class="ah"><b>${sw(s.camp)} ${CAMPS[s.camp].short}</b>${tag}<span>${win}</span></div>`;
+    s.deps.forEach(e=>{const out=e.items.find(i=>i.g==="arr"&&i.d===e.end&&/depart/i.test(i.n));b+=`<button type="button" class="erow" data-id="${e.id}">${sw(e.camp)}<span class="t"><b>${esc(e.title)}${e.att?` (${e.att})`:""}</b><span>Left ${dayLabel(e.end)}${out?" at "+tm(out.t):""}</span></span><span class="tag dep">Departed</span></button>`});
+    b+=s.rooms.length?`<div class="cabs co">${s.rooms.map(r=>{const nx=nextIn(s.camp,HKEY(r.n),s.date,null),soon=nx&&nx.i.d<=key(add(D(s.date),1));return `<div class="cab${soon?" hot":""}"><b>${esc(r.n)}</b><span>${r.g==="space"?"Meeting space":"Cabin"} · ${esc(r.from)}</span><em class="${nx?"":"free"}">${nx?`Next: ${esc(nx.e.title)} ${dayLabel(nx.i.d)}`:"Nobody booked next"}</em></div>`}).join("")}</div>`:s.turn?"":`<p class="quiet">No cabins recorded in CampWise for ${s.deps.length>1?"these groups":"this group"}. Check with the POC which cabins to clean.</p>`;
+    if(s.turn)return b+turnBlk(s)+`</div>`;
+    b+=`<div class="blk"><b>Clean team</b><div class="names">${CLEAN_TEAM.map(n=>`<button type="button" data-who="${esc(n)}">${esc(n)}</button>`).join("")}</div>${s.crew.length?`<div class="acts">${s.crew.map(({e,i})=>`<p><u>${tr(i)||"All day"}</u><span>${esc(i.n)} · ${esc(e.title)}</span><span class="who2">${esc(i.o||"")}</span></p>`).join("")}</div>`:""}</div>`;
+    return b+`</div>`;
+  }).join("")}</section>`).join("");
+}
+
+
+// Meeting Space tab (Evan, Nov 2026): every meeting space at each camp for one day, with the group using it.
+// The list of spaces is every space ever booked at that camp in CampWise or the Schedules sheet.
+let sDay=null,sTo=null;
+function spacesOn(camp,dk){const out=[];EVENTS.forEach(e=>{if(e.camp!==camp||!(e.start<=dk&&dk<=e.end))return;spaceDays(e.items.filter(i=>i.g==="space")).forEach(i=>{if(i.d===dk)out.push({e,i})})});return out}
+function nextSpaceDay(from){for(let n=1;n<400;n++){const dk=key(add(D(from),n));if(SHOW.some(c=>on.has(c)&&spacesOn(c,dk).length))return dk}return null}
+// From/To range (Evan, Nov 2026): one row per space, one column per day. Up to 62 days at a time.
+const SP_MAX=62,spLen=()=>Math.round((D(sTo)-D(sDay))/864e5);
+function renderSpaces(){
+  const el=document.getElementById("spc");if(!el)return;
+  if(!sDay)sDay=SHOW.some(c=>on.has(c)&&spacesOn(c,TK).length)?TK:(nextSpaceDay(TK)||TK);
+  if(!sTo||sTo<sDay)sTo=key(add(D(sDay),6));
+  if(spLen()>SP_MAX-1)sTo=key(add(D(sDay),SP_MAX-1));
+  const days=[];for(let d=D(sDay);key(d)<=sTo;d=add(d,1))days.push(key(d));
+  const a=D(sDay),b=D(sTo),camps=SHOW.filter(c=>on.has(c));
+  let h=`<section class="card"><h2>Meeting Space<small>${days.length===1?dayLabel(sDay)+"/"+a.getFullYear():`${dayLabel(sDay)}/${a.getFullYear()} – ${dayLabel(sTo)}/${b.getFullYear()} · ${days.length} days`}</small></h2>
+  <p class="lead">Every meeting space at each camp for the dates you pick, with the group using it each day and from what time. Spaces come from CampWise and the Crowders Schedules sheet. Tap a group to open it. Up to ${SP_MAX} days at a time.</p>
+  <div class="odc hnav"><button class="btn" type="button" data-sn="-1" aria-label="Earlier dates">‹ Prev</button><label for="s-from">From <input type="date" id="s-from" value="${sDay}"></label><label for="s-to">To <input type="date" id="s-to" value="${sTo}" min="${sDay}"></label><button class="btn" type="button" data-sn="1" aria-label="Later dates">Next ›</button></div>
+  <div class="odc"><button class="lnk" type="button" data-sr="0">Just today</button><button class="lnk" type="button" data-sr="6">This week</button><button class="lnk" type="button" data-sr="29">Next 30 days</button><button class="lnk" type="button" data-sn="next">Next day with spaces booked</button></div></section>`;
+  camps.forEach(c=>{
+    const names=new Set();EVENTS.forEach(e=>{if(e.camp===c)e.items.forEach(i=>{if(i.g==="space")names.add(i.n)})});
+    const list=[...names].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true})),grid={},tint={},groups=new Map();
+    days.forEach(dk=>spacesOn(c,dk).forEach(x=>{const k=low(x.i.n).trim()+"|"+dk,cell=(grid[k]??=[]);if(!cell.some(y=>y.e===x.e))cell.push(x);groups.set(x.e.id,x.e);if(tint[x.e.id]==null)tint[x.e.id]=TINTS[Object.keys(tint).length%TINTS.length]}));
+    const busy=list.filter(n=>days.some(dk=>grid[low(n).trim()+"|"+dk])).length;
+    h+=`<section class="card hc"><h2>${sw(c)}${CAMPS[c].name}<small>${list.length?`${busy} of ${list.length} spaces booked in these dates`:"No meeting spaces on record"}</small></h2>
+    ${groups.size?`<div class="blk"><b>Groups using spaces</b><div class="names">${[...groups.values()].sort((x,y)=>x.start.localeCompare(y.start)).map(e=>`<button type="button" class="gchip ${tint[e.id]}" data-id="${e.id}">${esc(e.title)}${e.att?` (${e.att})`:""} · ${range(e)}</button>`).join("")}</div></div>`:""}
+    ${list.length?`<div class="scroll"><table class="od spt"><thead><tr><th>Space</th>${days.map(dk=>`<th>${dayLabel(dk)}</th>`).join("")}</tr></thead><tbody>${list.map(n=>`<tr><td class="sn">${esc(n)}</td>${days.map(dk=>{const occ=grid[low(n).trim()+"|"+dk]||[];if(!occ.length)return `<td class="free">Open</td>`;
+      return `<td class="bk">${occ.map(x=>`<button type="button" class="sb ${tint[x.e.id]}${occ.length>1?" dup":""}" data-id="${x.e.id}" title="${esc(x.e.title+(x.i.o?" · "+x.i.o:""))}">${esc(x.e.title)}${x.i.t?`<small>From ${tm(x.i.t)}</small>`:""}${occ.length>1?`<small class="miss">Double-booked</small>`:""}</button>`).join("")}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`:`<p class="quiet">No meeting spaces have been booked at ${CAMPS[c].short} yet.</p>`}</section>`;
+  });
+  el.innerHTML=h;
+  const f=document.getElementById("s-from"),t=document.getElementById("s-to"),ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
+  f.onchange=()=>{if(!ok(f.value))return;const n=spLen();sDay=f.value;if(sTo<sDay)sTo=key(add(D(sDay),n));renderSpaces()};
+  t.onchange=()=>{if(!ok(t.value))return;sTo=t.value<sDay?sDay:t.value;renderSpaces()};
+}
+document.addEventListener("click",ev=>{
+  const r=ev.target.closest("[data-sr]");if(r){sDay=TK;sTo=key(add(TODAY,+r.dataset.sr));renderSpaces();return}
+  const b=ev.target.closest("[data-sn]");if(!b)return;const v=b.dataset.sn,n=spLen();
+  if(v==="next"){const nx=nextSpaceDay(sDay);if(nx){sDay=nx;sTo=key(add(D(nx),n))}}
+  else{const s=(+v)*(n+1);sDay=key(add(D(sDay),s));sTo=key(add(D(sTo),s))}
+  renderSpaces()});
+// Chutes tab (Evan, Nov 2026): the Chutes tubing schedule at Crowders Springs only, public nights and group sessions,
+// with the crew for each session. Foam Chutes at Ridge is a different activity and stays off this tab.
+// Lead column added Nov 17 2026 (Nate): leads are typed as "Lead: name" in the Staff cell of the Schedules sheet. Optional, so no "Needed" flag.
+const CH_ROLES=["Lead","Hospitality","Controller","Tow Pro","Bathrooms"],CH_NEED=["Hospitality","Controller","Tow Pro"];
+let chF=null,chT=null;
+function chSessions(){const out=[];EVENTS.forEach(e=>{if(e.camp!=="springs")return;const pub=/^chutes$/i.test(String(e.title).trim());
+  e.items.forEach(i=>{if((i.g==="prog"||i.g==="act")&&i.t&&/chutes/i.test(i.n)&&!/foam/i.test(i.n))out.push({e,i,pub})})});
+  return out.sort((a,b)=>(a.i.d+a.i.t).localeCompare(b.i.d+b.i.t))}
+function chCrew(o){o=String(o||"");const hits=[...o.matchAll(/(\d+\s*)?(Leads?|Hospitality|Controllers?|Tow\s*Pros?|Bathrooms?)\s*:/gi)];if(!hits.length)return null;
+  const r={};hits.forEach((m,n)=>{const s=m.index+m[0].length,e=n+1<hits.length?hits[n+1].index:o.length,v=o.slice(s,e).trim().replace(/[,;·]\s*$/,"").trim();
+    const lab=CH_ROLES.find(x=>low(m[2]).replace(/\s+/g," ").startsWith(low(x).slice(0,6)))||m[2];r[lab]=(r[lab]?r[lab]+", ":"")+v});return r}
+function renderChutes(){
+  const el=document.getElementById("chu");if(!el)return;
+  if(!chF)chF=TK;
+  const list=chSessions().filter(x=>x.i.d>=chF&&(!chT||x.i.d<=chT)),pub=list.filter(x=>x.pub),ppl=pub.reduce((s,x)=>s+(x.e.att||0),0);
+  const need=list.filter(x=>{const c=chCrew(x.i.o);return x.pub&&(!c||CH_NEED.some(r=>!c[r]))}).length;
+  let h=`<section class="card"><h2>Chutes<small>Crowders Springs tubing \u00b7 ${dayLabel(chF)}/${D(chF).getFullYear()} \u2013 ${chT?dayLabel(chT)+"/"+D(chT).getFullYear():"all upcoming"}</small></h2>
+  <p class="lead">Every Chutes tubing session at Crowders Springs: public tubing nights and group sessions, with the time, how many are expected, and the crew for each role. Tap a session to open it, or a name to see that person's shifts.</p>
+  <div class="odc hnav"><label for="ch-from">From <input type="date" id="ch-from" value="${chF}"></label><label for="ch-to">To <input type="date" id="ch-to" value="${chT||""}" min="${chF}"></label></div>
+  <div class="odc"><button class="lnk" type="button" data-cr="6">This week</button><button class="lnk" type="button" data-cr="29">Next 30 days</button><button class="lnk" type="button" data-cr="all">All upcoming</button></div>
+  <div class="odc"><div class="sum"><span class="mtot"><b>${list.length}</b> ${list.length===1?"session":"sessions"}</span><span class="mtot"><b>${pub.length}</b> public ${pub.length===1?"night":"nights"}</span><span class="mtot"><b>${list.length-pub.length}</b> group ${list.length-pub.length===1?"session":"sessions"}</span><span class="mtot"><b>${ppl}</b> expected on public nights</span>${need?`<span class="mtot" style="border-color:#C8102E"><b>${need}</b> missing crew</span>`:""}</div></div></section>`;
+  if(!list.length){el.innerHTML=h+`<section class="card"><p class="quiet" style="padding-top:16px">No Chutes sessions in these dates.</p></section>`;chBind();return}
+  let rows="",lastM="";
+  list.forEach(({e,i,pub})=>{
+    const m=i.d.slice(0,7);if(m!==lastM){lastM=m;const d=D(i.d);rows+=`<tr class="mh"><td colspan="${4+CH_ROLES.length}">${MONTHS[d.getMonth()]} ${d.getFullYear()}</td></tr>`}
+    const c=chCrew(i.o),nm=namesIn(i);
+    const who=s=>esc(s).replace(new RegExp(NAMES.map(n=>n.replace(/\.$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+")).sort((a,b)=>b.length-a.length).join("|"),"g"),x=>`<button type="button" class="lnk" style="padding:0" data-who="${esc(NAMES.find(n=>new RegExp("^"+n.replace(/\.$/,"").replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ /g,"\\s+")+"$").test(x))||x)}">${x}</button>`);
+    const crew=c?CH_ROLES.map(r=>`<td>${c[r]?who(c[r]):pub&&CH_NEED.includes(r)?`<span class="miss">Needed</span>`:`<span class="note">\u2013</span>`}</td>`).join(""):`<td colspan="${CH_ROLES.length}">${i.o?who(i.o):`<span class="miss">No crew listed</span>`}</td>`;
+    rows+=`<tr${i.d===TK?' class="tdy"':""}><td class="wk">${dayLabel(i.d)}</td><td style="white-space:nowrap">${tr(i)}</td><td><button type="button" class="lnk" style="padding:0;text-align:left" data-id="${e.id}">${pub?"Public tubing night":esc(e.title)}</button>${pub?"":`<span class="note" style="display:block">Group session</span>`}${e.status==="P"?`<span class="note" style="display:block">Pending</span>`:""}</td><td class="mt" style="text-align:left">${pub&&e.att?e.att:`<span class="note">\u2013</span>`}</td>${crew}</tr>`;
+  });
+  h+=`<section class="card"><div class="scroll"><table class="od ms chs"><thead><tr><th>Date</th><th>Time</th><th>Session</th><th>Expected</th>${CH_ROLES.map(r=>`<th>${r}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  el.innerHTML=h;chBind();
+}
+function chBind(){const f=document.getElementById("ch-from"),t=document.getElementById("ch-to"),ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v);
+  f.onchange=()=>{if(!ok(f.value))return;chF=f.value;if(chT&&chT<chF)chT=null;renderChutes()};
+  t.onchange=()=>{chT=ok(t.value)&&t.value>=chF?t.value:null;renderChutes()}}
+document.addEventListener("click",ev=>{const r=ev.target.closest("[data-cr]");if(!r)return;chF=TK;chT=r.dataset.cr==="all"?null:key(add(TODAY,+r.dataset.cr));renderChutes()});
+
+
+const IMP_CAMP={};let IMPEV=[],INSEV=[],OFF={},TURN=[];
+function renderImprovements(){}function renderInservices(){}function startImprovements(){}function renderInterns(){}function startInterns(){}
+var TOUREV=[];function renderTours(){}
+
+
+ 
+
+
+// Printable week: saves this week as a page that opens ready to print.
+async function saveWeek(){
+  const msg=document.getElementById("wk-msg");
+  const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n"),links=[...document.querySelectorAll('link[rel="stylesheet"],link[rel="preconnect"]')].map(l=>l.outerHTML).join("");
+  const body=document.getElementById("wk").innerHTML.replace(/<div class="wk-act"[\s\S]*?<\/div>/,"").replace(/<button\b/g,"<div").replace(/<\/button>/g,"</div>");
+  const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crowders Camps · Week of ${md(TODAY)}</title>${links}<style>${css}
+body{background:#fff}main{max-width:900px;margin:0 auto;padding:16px}.card{break-inside:avoid;margin-bottom:12px}@page{margin:12mm}</style></head><body><main>${body}</main><script>addEventListener("load",()=>setTimeout(()=>print(),400))<\/script>`;
+  try{await DL.save({filename:`Crowders week of ${key(TODAY)}.html`,data:html});msg.textContent="Saved. Open the file and it will ask to print."}
+  catch(e){msg.textContent=e&&e.code==="declined"?"":e&&(e.code==="rejected_extension"||e.code==="extension_not_enabled")?"This view can't save pages. Use your browser's Print instead.":"Couldn't save. Try again."}
+}
+document.addEventListener("click",ev=>{if(ev.target.closest("#wk-save"))saveWeek()});
+
+// Date picker (Evan, Nov 2026): tapping any date box (From, To, Housing night) opens a month calendar with
+// month and year drop-downs instead of the browser's own picker. Typing a date still works from the keyboard.
+const DP=document.createElement("div");DP.className="dp";DP.hidden=true;DP.setAttribute("role","dialog");DP.setAttribute("aria-label","Choose a date");document.body.appendChild(DP);
+let dpIn=null,dpM=null;
+function dpOpen(inp){dpIn=inp;const v=okDate(inp.value),b=D(v||TK);dpM=new Date(b.getFullYear(),b.getMonth(),1);dpDraw();DP.hidden=false;dpPlace()}
+function dpPlace(){if(!dpIn||!dpIn.isConnected)return dpClose();const r=dpIn.getBoundingClientRect(),w=DP.offsetWidth,h=DP.offsetHeight;const x=Math.min(Math.max(8,r.left),innerWidth-w-8);let y=r.bottom+6;if(y+h>innerHeight-8&&r.top-h-6>8)y=r.top-h-6;DP.style.left=x+"px";DP.style.top=Math.max(8,y)+"px"}
+function dpClose(){DP.hidden=true;dpIn=null}
+function dpDraw(){
+  const mn=dpIn.min||"",mx=dpIn.max||"",sel=okDate(dpIn.value),y=dpM.getFullYear(),m=dpM.getMonth();
+  const y0=Math.min(y,mn?D(mn).getFullYear():TODAY.getFullYear()-2),y1=Math.max(y,mx?D(mx).getFullYear():TODAY.getFullYear()+3);
+  let yrs="";for(let k=y0;k<=y1;k++)yrs+=`<option value="${k}"${k===y?" selected":""}>${k}</option>`;
+  let g=DOW.map(d=>`<span class="dw">${d.slice(0,2)}</span>`).join(""),c=add(dpM,-dpM.getDay());
+  for(let n=0;n<42;n++,c=add(c,1)){const k=key(c),off=(mn&&k<mn)||(mx&&k>mx);g+=`<button type="button" data-dk="${k}" class="${c.getMonth()!==m?"o":""}${k===TK?" t":""}${k===sel?" s":""}"${off?" disabled":""} aria-label="${DOW[c.getDay()]} ${MONTHS[c.getMonth()]} ${c.getDate()}, ${c.getFullYear()}">${c.getDate()}</button>`}
+  const tOk=!((mn&&TK<mn)||(mx&&TK>mx));
+  DP.innerHTML=`<div class="dh"><button type="button" data-dm="-1" aria-label="Previous month">‹</button><select data-ds="m" aria-label="Month">${MONTHS.map((n,i)=>`<option value="${i}"${i===m?" selected":""}>${innerWidth<480?n.slice(0,3):n}</option>`).join("")}</select><select data-ds="y" aria-label="Year">${yrs}</select><button type="button" data-dm="1" aria-label="Next month">›</button></div><div class="dg">${g}</div><div class="df">${tOk?`<button type="button" class="lnk" data-dk="${TK}">Today</button>`:"<span></span>"}${dpIn.id!=="h-date"&&dpIn.value?`<button type="button" class="lnk" data-dk="">Clear</button>`:""}</div>`;
+}
+function dpSet(v){const inp=dpIn;dpClose();if(!inp)return;inp.value=v;inp.dispatchEvent(new Event("change",{bubbles:true}))}
+const dpTarget=ev=>ev.target.closest&&ev.target.closest('input[type="date"]');
+document.addEventListener("pointerdown",ev=>{if(dpTarget(ev)){ev.preventDefault();return}if(!DP.hidden&&!DP.contains(ev.target))dpClose()});
+document.addEventListener("click",ev=>{const i=dpTarget(ev);if(!i)return;ev.preventDefault();dpIn===i&&!DP.hidden?dpClose():dpOpen(i)});
+document.addEventListener("keydown",ev=>{const i=dpTarget(ev);if(i&&(ev.key==="Enter"||(ev.altKey&&ev.key==="ArrowDown"))){ev.preventDefault();dpOpen(i)}else if(ev.key==="Escape"&&!DP.hidden)dpClose()});
+DP.addEventListener("click",ev=>{const d=ev.target.closest("[data-dk]");if(d&&!d.disabled){dpSet(d.dataset.dk);return}const s=ev.target.closest("[data-dm]");if(s){dpM=new Date(dpM.getFullYear(),dpM.getMonth()+(+s.dataset.dm),1);dpDraw()}});
+DP.addEventListener("change",ev=>{const s=ev.target.closest("[data-ds]");if(!s)return;dpM=s.dataset.ds==="m"?new Date(dpM.getFullYear(),+s.value,1):new Date(+s.value,dpM.getMonth(),1);dpDraw()});
+addEventListener("resize",()=>{if(!DP.hidden)dpPlace()});addEventListener("scroll",()=>{if(!DP.hidden)dpPlace()},true);
+
 renderWho();
 renderLegend();setView(view);detChanged();
 
