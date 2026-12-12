@@ -54,6 +54,7 @@ td.n{max-width:0;width:40%}
 .new td{animation:fl 2.5s}
 @keyframes fl{0%{background:rgba(245,214,40,.35)}100%{background:transparent}}
 .fin{color:#7CFC9A;font-weight:600}
+.dnf{background:#5a1d19;color:#ffb3ab;border-radius:5px;padding:0 6px;font-weight:800;font-size:.8em}
 footer{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .card{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:8px 12px;font-size:clamp(11px,.85vw,15px)}
 .card h3{margin:0;font-size:clamp(14px,1.25vw,21px);color:var(--c);font-weight:800}
@@ -267,7 +268,7 @@ async function load(){
         for(const row of rows){
           const last = parseLast(row[5]), nm = short(row[3]);
           const e = byKey.get(nameKey(row[3])) || byShort.get(nm) || null;
-          all.push({race:r, bib:String(row[0]), place:+row[2], name:nm, g:e?e.g:'', tgt:e?e.t:0, prog:String(row[4]), fin:/^FINISHED/i.test(row[4]),
+          all.push({race:r, bib:String(row[0]), place:+row[2], name:nm, g:e?e.g:'', tgt:e?e.t:0, prog:String(row[4]), fin:/^FINISHED/i.test(row[4]), out:((row.join(' ').match(/\b(DNF|DNS|DSQ|DQ)\b/i)||[])[1]||'').toUpperCase(),
             laps:(String(row[4]).match(/^(\d+)/)||[])[1]|0, pt:last?last.pt:'', t:last?last.t:null, raw:row[5], ent:!!e});
         }
       } else {
@@ -339,7 +340,7 @@ function shapeMean(race, miles){ // average shape factor over the first `miles` 
 // with their UltraSignup target pace, apply the loop shape, and stop just short of the next timing spot.
 function est(r, now){
   const L = C.L, B = C.boulders, race = r.race;
-  if(r.fin) return null;
+  if(r.fin || r.out) return null;
   let done = 0, from = 0, t0 = race.start;
   if(r.t){ ({done} = doneAt(r)); from = r.pt==='B' ? B : 0; t0 = r.t; }
   if(now < race.start) return {mile:0, pace:tgtPace(r), src:'not started', due:false, eta:race.start, next:'Start', total:0, pre:true};
@@ -355,13 +356,13 @@ function est(r, now){
     // Short final loop: out to the turnaround and back to the finish. Next timing spot is the finish.
     const len = lastLen(race), m = Math.min(ran, len - 0.15);
     return {mile: loopPos(race, lapIdx, m), pace, src, due: ran >= len, eta: new Date(t0.getTime() + len*pace*60000),
-      next: 'Crowders Ridge (finish)', nextPt:'SF', total: done + m, turn: race.last.at};
+      next: 'Crowders Ridge (finish)', nextPt:'SF', total: done + m, turn: race.last.at, late: ran >= len*1.5};
   }
   const nextAt = from === B ? L : B;
   const due = ran >= (nextAt - from);
   const mile = from + Math.min(ran, nextAt - from - 0.15);
   const eta = new Date(t0.getTime() + (nextAt - from) * pace * 60000);
-  return {mile, pace, src, due, eta, next: from === B ? 'Crowders Ridge' : (race.half ? 'Boulders (finish)' : 'Boulders'), nextPt: from === B ? 'SF' : 'B', total: done + (mile - from)};
+  return {mile, pace, src, due, eta, next: from === B ? 'Crowders Ridge' : (race.half ? 'Boulders (finish)' : 'Boulders'), nextPt: from === B ? 'SF' : 'B', total: done + (mile - from), late: ran >= (nextAt - from)*1.5};
 }
 const hmsStr = s => Math.floor(s/3600) + ':' + String(Math.floor(s%3600/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
 const mmss = p => Math.floor(p) + ':' + String(Math.round((p%1)*60)).padStart(2,'0');
@@ -374,7 +375,7 @@ function render(){
   document.getElementById('upd').textContent = 'Updated ' + lastOk.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'});
   // hubs
   for(const key of ['SF','B']){
-    const here = runners.filter(r => !r.fin && r.pt===key).length;
+    const here = runners.filter(r => !r.fin && !r.out && r.pt===key).length;
     const dueHere = runners.filter(r => { if(r.fin || (r.race.half && r.pt==='B')) return false; const e = est(r, now); return e && e.due && e.nextPt===key; }).length;
     const lastR = runners.filter(r => r.pt===key && r.t).sort((a,b) => b.t-a.t)[0];
     hubs[key].textContent = !window.__hasTiming ? (key==='SF' ? 'Start line · positions estimated from UltraSignup targets' : 'First timing spot')
@@ -392,7 +393,7 @@ function render(){
     const [x,y] = posXY(e.mile); const j = ((i*37)%11 - 5);
     const inFocus = focus < 0 || r.race === RACES[focus];
     if(inFocus && r.place <= (focus < 0 ? 3 : 6)) lead.push({r, x:x+j, y:y-j*.6, due:e.due});
-    el('circle',{class:match?'hit':'',cx:x+j,cy:y-j*.6,r:match?13:(inFocus&&focus>=0?8:6.5),fill:r.race.color,stroke:match?'#fff':(e.due?'#f5d628':'#000'),'stroke-width':match?4:(e.due?3:1.5),opacity:match?1:(q?.35:(inFocus?.95:.12))}, dots);
+    el('circle',{class:match?'hit':'',cx:x+j,cy:y-j*.6,r:match?13:(inFocus&&focus>=0?8:6.5),fill:r.race.color,stroke:match?'#fff':(e.late?'#ff5a4e':(e.due?'#f5d628':'#000')),'stroke-width':match?4:(e.due?3:1.5),opacity:match?1:(q?.35:(inFocus?.95:.12))}, dots);
   });
   drawTags(lead); drawCuts(now); drawGhost(now);
   const hl = document.getElementById('hl');
@@ -400,7 +401,7 @@ function render(){
     const e = est(hit, now);
     hl.style.display = 'block';
     hl.innerHTML = `<h4>${hit.bib ? `<span class="bib">#${esc(hit.bib)}</span> ` : ''}${esc(hit.name)}</h4>
-      <span class="chip" style="background:${hit.race.color}">${esc(hit.race.name)}</span> ${hit.pre ? 'Entrant' : 'Place ' + esc(hit.place) + ' · ' + esc(hit.prog)}
+      <span class="chip" style="background:${hit.race.color}">${esc(hit.race.name)}</span> ${hit.out ? `<span class="dnf">${esc(hit.out)}</span> · ${esc(hit.prog)}` : (hit.pre ? 'Entrant' : 'Place ' + esc(hit.place) + ' · ' + esc(hit.prog))}
       ${hit.tgt ? ` · UltraSignup target <b>${esc(hmsStr(hit.tgt))}</b>` : ''}<br>
       ${hit.t ? `Last check-in: <b>${hit.pt==='B'?'Boulders':'Crowders Ridge'}</b> ${esc(dname(hit.t)+' '+fmt(hit.t))}` : `No check-in yet · started ${esc(fmt(hit.race.start))}`}
       ${!hit.fin && e ? `<br>Pace ${mmss(e.pace)} /mi (${e.src}) · about mile ${e.total.toFixed(1)} of the race
@@ -418,7 +419,7 @@ function render(){
     const k = r.bib + '|' + r.raw; const isNew = !first && !seen.has(k); seen.add(k);
     return `<tr class="${isNew?'new':''}"><td class="t">${esc(fmt(r.t))}</td><td><span class="pt ${r.pt==='B'?'b':''}">${r.pt==='B'?'BOULDERS':'RIDGE'}</span></td>
       <td class="bib">#${esc(r.bib)}</td><td class="n">${esc(r.name)}</td><td><span class="chip" style="background:${r.race.color}">${esc(r.race.name)}</span></td>
-      <td class="${r.fin?'fin':'t'}">${esc(r.prog.replace(' LAPS',' laps'))}</td></tr>`;
+      <td class="${r.fin?'fin':'t'}">${r.out ? `<span class="dnf">${esc(r.out)}</span> ` : ''}${esc(r.prog.replace(' LAPS',' laps'))}</td></tr>`;
   }).join('');
   runners.forEach(r => seen.add(r.bib + '|' + r.raw)); first = false;
   document.getElementById('fsub').textContent = window.__hasTiming ? `${runners.filter(r=>!r.fin).length} on course · ${runners.filter(r=>r.fin).length} finished` : `${runners.length} entrants loaded`;
@@ -461,7 +462,7 @@ function drawTags(list){
     }
   }
 }
-document.getElementById('key').innerHTML = RACES.map(r => `<span style="color:${r.color};font-weight:700">● ${r.name}</span>`).join(' &nbsp; ') + ' &nbsp; <span>Crown = leader · yellow ring = due · &#9671; = record pace</span>';
+document.getElementById('key').innerHTML = RACES.map(r => `<span style="color:${r.color};font-weight:700">● ${r.name}</span>`).join(' &nbsp; ') + ' &nbsp; <span>Crown = leader · yellow ring = due · red ring = overdue · &#9671; = record pace</span>';
 // Cutoffs from the Nov 2026 Runners' Manual, listed beside the map
 const CUTLIST = [
   [0, [['Boulders (loop 3, last pass)', at('SUN',11,0)], ['161 turnaround (loop 4) · no timing mat', at('SUN',14,30)], ['Wolfs Den (loop 4)', at('SUN',16,0)], ['Crowders Ridge, final', at('SUN',18,0)]]],
@@ -519,7 +520,7 @@ function drawLB(){
   let html = '';
   for(const [g, label, cr] of [['M','MEN',r.cr.m],['F','WOMEN',r.cr.w]]){
     const crS = hms(cr[1]);
-    const rs = runners.filter(x => x.race===r && x.g===g).sort((a,b) => a.place-b.place).slice(0, 5);
+    const rs = runners.filter(x => x.race===r && x.g===g && !x.out).sort((a,b) => a.place-b.place).slice(0, 5);
     const lead = rs[0], lg = lead ? gapVs(lead, crS) : null;
     const crMi = Math.max(0, Math.min(r.dist, r.dist * sec / crS));
     const crState = sec <= 0 ? 'Start ' + fmt(r.start) : (sec >= crS ? 'Finished ' + cr[1] : `~mi ${crMi.toFixed(1)}`);
@@ -535,6 +536,8 @@ function drawLB(){
     });
     if(!put) html += crRow;
   }
+  const outs = runners.filter(x => x.race===r && x.out);
+  if(outs.length) html += `<tr class="grp"><td colspan="5">DROPPED · ${outs.length} <small>${esc(outs.slice(0,6).map(x => (x.bib ? '#' + x.bib + ' ' : '') + x.name + ' (' + x.out + ')').join(' · '))}${outs.length > 6 ? ' …' : ''}</small></td></tr>`;
   lb.innerHTML = html;
 }
 // ---- auto tour: All distances, then each race. Pauses while someone is searching. ----
