@@ -98,6 +98,33 @@ td.na b{color:#fff}
 .maprow svg{flex:1;min-width:0;height:100%}
 #cuts{width:clamp(180px,14vw,250px);flex:none;overflow:hidden;display:flex;flex-direction:column;gap:8px}
 .cg.rec{background:#1d1a08;border-color:#5a4d12}
+a.rn{color:inherit;text-decoration:none;cursor:pointer}
+a.rn:hover{text-decoration:underline}
+.more{margin-left:auto;background:#2a2a2a;color:#fff;border:1px solid #555;border-radius:999px;padding:3px 12px;font:inherit;font-size:.8em;font-weight:700;cursor:pointer;z-index:3}
+.more:hover{background:#ff6a00;border-color:#ff6a00}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:#161616;border:1px solid #444;border-radius:14px;width:min(880px,100%);max-height:90vh;overflow:auto;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.mx{position:absolute;top:8px;right:12px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.mh h2{margin:6px 0 4px;font-size:1.4em}
+.ms{color:#ccc;font-size:.95em}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.st2{background:#222;border-radius:8px;padding:8px 10px}
+.st2 small{display:block;color:var(--dim);font-size:.75em}
+.st2 b{font-size:1.05em}
+.mbox h4{margin:14px 0 6px;color:var(--yel)}
+.mbox h4 small{color:var(--dim);font-weight:400}
+table.mt{width:100%;border-collapse:collapse;font-size:.92em}
+table.mt th{text-align:left;color:var(--dim);font-weight:600;border-bottom:1px solid #333;padding:4px 6px}
+table.mt td{padding:5px 6px;border-bottom:1px solid #262626;white-space:nowrap}
+table.mt tr.outr td{opacity:.55}
+.mn{color:var(--dim);font-size:.8em;margin:6px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tb{background:none;border:2px solid #444;color:#aaa;border-radius:999px;padding:2px 10px;font:inherit;font-size:.82em;font-weight:700;cursor:pointer}
+.tb.on{background:var(--c,#f4f4f4);border-color:var(--c,#f4f4f4);color:#000}
+.tb.g{--c:#f4f4f4}
+.mscroll{max-height:60vh;overflow:auto}
+table.full th{position:sticky;top:0;background:#161616}
 #wait{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(10,10,10,.85);border:2px solid var(--org,#ff6a00);border-radius:14px;padding:18px 30px;text-align:center}
 #wait b{font-size:clamp(20px,2vw,34px);color:#ff6a00}
 #wait span{color:#bbb;font-size:clamp(12px,1vw,17px)}
@@ -168,6 +195,13 @@ td.na b{color:#fff}
   footer, body.aidview footer{grid-template-columns:1fr;gap:8px}
   svg.mini{height:170px}
   #feed td:nth-child(5){display:none}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .mbox{padding:14px 12px;max-height:94vh}
+  table.mt .hm{display:none}
+  table.mt{font-size:12.5px}
+  table.mt td,table.mt th{padding:4px 3px;white-space:normal}
+  table.mt td.na{white-space:nowrap}
+  .more{font-size:12px}
   .card{font-size:13px}
   .card h3{font-size:17px}
   .card .lead{white-space:normal}
@@ -195,9 +229,10 @@ td.na b{color:#fff}
   </section>
   <div class="right">
     <section class="panel"><div class="ph">LATEST CHECK-INS <small id="fsub"></small></div><table id="feed"></table></section>
-    <section class="panel"><div class="ph"><span id="lbt">LEADERBOARD</span><small>follows the race on screen</small></div><table id="lb"></table></section>
+    <section class="panel"><div class="ph"><span id="lbt">LEADERBOARD</span><button id="lbmore" class="more" type="button">+ Full rankings</button></div><table id="lb"></table></section>
   </div>
 </main>
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><button class="mx" type="button" aria-label="Close">&times;</button><div id="mbody"></div></div></div>
 <footer id="cards"></footer>
 </div>
 <script>
@@ -334,7 +369,7 @@ async function load(){
         stats[r.s] = stats[r.s] ? stats[r.s] + ' · NO CHECK-INS YET' : `${r.ent.length} ENTRANTS · NO TIMING YET`;
       }
     });
-    runners = all; lastOk = new Date(); render();
+    runners = all; lastOk = new Date(); render(); if(MODAL) drawModal();
   }catch(e){ document.getElementById('upd').innerHTML = `<span class="err">Timing feed not reachable, retrying</span>`; }
 }
 const AT = new URLSearchParams(location.search).get('at'); // test hook: ?at=2026-12-12T10:30
@@ -528,7 +563,7 @@ function render(){
   if(hit){
     const e = est(hit, now);
     hl.style.display = 'block';
-    hl.innerHTML = `<h4>${hit.bib ? `<span class="bib">#${esc(hit.bib)}</span> ` : ''}${esc(hit.name)}</h4>
+    hl.innerHTML = `<h4><a class="rn" data-rid="${rid(hit)}">${hit.bib ? `<span class="bib">#${esc(hit.bib)}</span> ` : ''}${esc(hit.name)} <small style="color:var(--yel)">splits ›</small></a></h4>
       <span class="chip" style="background:${hit.race.color}">${esc(hit.race.name)}</span> ${hit.out ? `<span class="dnf">${esc(hit.out)}</span> · ${esc(hit.prog)}` : (hit.pre ? 'Entrant' : 'Place ' + esc(hit.place) + ' · ' + esc(hit.prog))}
       ${hit.tgt ? ` · Target <b>${esc(hmsStr(hit.tgt))}</b>` : ''}${hit.tu || hit.ly ? ` <small>(${[hit.tu ? 'UltraSignup ' + hmsStr(hit.tu) : '', hit.ly ? '2025 ' + hmsStr(hit.ly) : ''].filter(Boolean).join(' · ')})</small>` : ''}<br>
       ${hit.t ? `Last check-in: <b>${hit.pt==='B'?'Boulders':'Crowders Ridge'}</b> ${esc(dname(hit.t)+' '+fmt(hit.t))}` : `No check-in yet · started ${esc(fmt(hit.race.start))}`}
@@ -546,7 +581,7 @@ function render(){
   document.getElementById('feed').innerHTML = (feed.length ? '' : '<tr><td style="color:var(--dim);padding:14px">No check-ins yet</td></tr>') + feed.map(r => {
     const k = r.bib + '|' + r.raw; const isNew = !first && !seen.has(k); seen.add(k);
     return `<tr class="${isNew?'new':''}"><td class="t">${esc(fmt(r.t))}</td><td><span class="pt ${r.pt==='B'?'b':''}">${r.pt==='B'?'BOULDERS':'RIDGE'}</span></td>
-      <td class="bib" style="color:${r.race.color}">#${esc(r.bib)}</td><td class="n">${esc(r.name)}</td>
+      <td class="bib" style="color:${r.race.color}">#${esc(r.bib)}</td><td class="n"><a class="rn" data-rid="${rid(r)}">${esc(r.name)}</a></td>
       <td class="${r.fin?'fin':'t'}">${r.out ? `<span class="dnf">${esc(r.out)}</span> ` : ''}${esc(r.prog.replace(' / ','/').replace(' LAPS','').replace('FINISHED','Fin'))}</td>
       <td class="na">${r.fin || r.out ? '' : nextAidTxt(r, now)}</td></tr>`;
   }).join('');
@@ -653,7 +688,7 @@ function drawArrivals(lb, lbt){
   list.sort((a,b) => (b.u.due - a.u.due) || (a.u.eta - b.u.eta));
   lb.innerHTML = list.slice(0, 16).map(({r,u}) => `<tr><td class="at" style="white-space:nowrap;font-weight:700;color:${u.due?(u.late?'#ff8a80':'#f5d628'):'#fff'}">${u.due ? (u.late?'Overdue':'Due') : '~' + esc(fmtS(u.eta))}</td>
     <td><span class="pt">${esc(AIDBY[u.st].short.toUpperCase())}</span></td>
-    <td style="width:60%;white-space:nowrap">${r.bib ? `<b style="color:${r.race.color}">#${esc(r.bib)}</b> ` : ''}${esc(r.name)}</td>
+    <td style="width:60%;white-space:nowrap"><a class="rn" data-rid="${rid(r)}">${r.bib ? `<b style="color:${r.race.color}">#${esc(r.bib)}</b> ` : ''}${esc(r.name)}</a></td>
     <td><span class="chip" style="background:${r.race.color}">${esc(RSHORT[r.race.s])}</span></td></tr>`).join('') || '<tr><td style="color:var(--dim);padding:14px">No one on course yet</td></tr>';
 }
 // Aid view, bottom: one card per aid station with a zoomed map and incoming counts.
@@ -711,7 +746,7 @@ function drawLB(){
     rs.forEach((x, k) => {
       const gx = gapVs(x, crS);
       if(!put && (!gx || gx.g > 0)){ html += crRow; put = true; }
-      html += `<tr><td class="bib" style="color:${r.color}">${k+1}</td><td class="n">${x.bib ? `<b class="bib">#${esc(x.bib)}</b> ` : ''}${esc(x.name)}</td><td>${lbStatus(x, now)}${x.t ? ` <small class="ls">${lbWhen(x, now)}</small>` : ''}</td><td class="na">${nextAidTxt(x, now)}</td></tr>`;
+      html += `<tr><td class="bib" style="color:${r.color}">${k+1}</td><td class="n"><a class="rn" data-rid="${rid(x)}">${x.bib ? `<b class="bib">#${esc(x.bib)}</b> ` : ''}${esc(x.name)}</a></td><td>${lbStatus(x, now)}${x.t ? ` <small class="ls">${lbWhen(x, now)}</small>` : ''}</td><td class="na">${nextAidTxt(x, now)}</td></tr>`;
     });
     if(!put) html += crRow;
   }
@@ -719,6 +754,94 @@ function drawLB(){
   if(outs.length) html += `<tr class="grp"><td colspan="6">DROPPED · ${outs.length} <small>${esc(outs.slice(0,6).map(x => (x.bib ? '#' + x.bib + ' ' : '') + x.name + ' (' + x.out + ')').join(' · '))}${outs.length > 6 ? ' …' : ''}</small></td></tr>`;
   lb.innerHTML = html;
 }
+
+// ---- runner pop-up + full rankings ----
+let MODAL = null; // {kind:'runner', id} | {kind:'list', race, g}
+const rid = r => r.race.s + '|' + (r.bib ? 'b' + r.bib : 'n' + r.name);
+const byRid = id => runners.find(r => rid(r) === id);
+const fmtDur = s => s == null || isNaN(s) ? '-' : hmsStr(Math.max(0, Math.round(s)));
+const paceStr = m => { if(!m || !isFinite(m)) return '-'; const s = Math.round(m*60); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') + '/mi'; };
+const ord = n => n + (['th','st','nd','rd'][(n%100-20)%10] || ['th','st','nd','rd'][n%100] || 'th');
+// Projected finish: walk the rest of the race with the runner's base pace and the 2025 loop shape.
+function projectFinish(r, now){
+  const e = est(r, now); if(!e) return null;
+  const rc = r.race, L = C.L, lap0 = Math.floor((e.total + 0.01) / L);
+  const base = e.pace / shapeF(rc, Math.min(lap0, (rc.laps||1)-1));
+  const finMi = rc.half ? C.boulders : (rc.last ? (rc.laps-1)*L + lastLen(rc) : rc.laps*L);
+  let mi = e.total, min = 0;
+  while(mi < finMi - 1e-6){ const lap = Math.floor(mi / L), segEnd = Math.min(finMi, (lap+1)*L); min += (segEnd - mi) * base * shapeF(rc, lap); mi = segEnd; }
+  const t0 = e.pre ? rc.start : now;
+  return new Date(t0.getTime() + min*60000);
+}
+function splitsFor(r){
+  const rows = [];
+  Object.values(SPLITS).forEach(s => { if(s[0] === r.race.name && String(s[1]) === String(r.bib)) rows.push({pt: s[3], t: new Date(s[4]), prog: s[5]}); });
+  if(r.t && !rows.some(x => Math.abs(x.t - r.t) < 1000)) rows.push({pt: r.pt==='B' ? 'Boulders' : 'Crowders Ridge', t: r.t, prog: r.prog});
+  rows.sort((a,b) => a.t - b.t);
+  let prevT = r.race.start, prevMi = 0;
+  return rows.map(x => {
+    const laps = (String(x.prog).match(/^(\d+)/)||[])[1]|0, fin = /^FINISHED/i.test(x.prog);
+    const mi = fin ? r.race.dist : doneAt({race:r.race, pt: x.pt==='Boulders' ? 'B' : 'SF', laps, t: x.t}).done;
+    const o = {pt: fin ? 'Finish' : x.pt, t: x.t, el: (x.t - r.race.start)/1000, mi, split: (x.t - prevT)/1000, pace: mi > prevMi ? (x.t - prevT)/60000/(mi - prevMi) : null};
+    prevT = x.t; prevMi = mi; return o; });
+}
+function runnerHTML(r){
+  const now = nowT(), rc = r.race, e = est(r, now), sp = splitsFor(r), up = upcoming(r, now, 600).slice(0, 5);
+  const gp = runners.filter(x => x.race===rc && x.g===r.g && !x.out && x.place < r.place).length + 1;
+  const pf = r.fin || r.out ? null : projectFinish(r, now);
+  const crS = r.g==='F' ? hms(rc.cr.w[1]) : hms(rc.cr.m[1]), gv = gapVs(r, crS);
+  const stat = (k, v) => `<div class="st2"><small>${k}</small><b>${v}</b></div>`;
+  const ranked = r.t || r.fin;
+  return `<div class="mh"><span class="chip" style="background:${rc.color}">${esc(rc.name)}</span>
+      <h2>${r.bib ? `<span class="bib">#${esc(r.bib)}</span> ` : ''}${esc(r.name)}</h2>
+      <div class="ms">${r.out ? `<span class="dnf">${esc(r.out)}</span> ` : ''}${r.fin ? '<span class="fin">Finished</span> · ' : ''}${r.g ? (r.g==='F'?'Women':'Men') + ' · ' : ''}${ranked ? `${ord(r.place)} overall · ${ord(gp)} ${r.g==='F'?'woman':'man'}` : 'No check-in yet'}${r.prog ? ' · ' + esc(r.prog.replace(' LAPS',' laps')) : ''}</div></div>
+    <div class="sgrid">
+      ${stat('Target', r.tgt ? hmsStr(r.tgt) : '-')}
+      ${stat('UltraSignup / 2025', (r.tu ? hmsStr(r.tu) : '-') + ' / ' + (r.ly ? hmsStr(r.ly) : '-'))}
+      ${stat('Pace now (est.)', e && !e.pre ? paceStr(e.pace) : '-')}
+      ${stat('Race mile now (est.)', e ? (e.pre ? 'Start' : '~' + e.total.toFixed(1)) : (r.fin ? rc.dist : '-'))}
+      ${stat('Projected finish', pf ? esc(dname(pf) + ' ' + fmt(pf)) + ' <small>(' + fmtDur((pf - rc.start)/1000) + ')</small>' : (r.fin ? esc(r.prog.replace('FINISHED','').trim()) : '-'))}
+      ${stat('vs course record', gv ? `<span style="color:${gv.g<=0?'#7CFC9A':'#ff8a80'}">${gv.proj?'~':''}${fmtGap(gv.g)}</span>` : '-')}
+    </div>
+    <h4>Splits <small>(timing mats: Crowders Ridge and Boulders)</small></h4>
+    ${sp.length ? `<table class="mt"><tr><th>Point</th><th>Time</th><th>Elapsed</th><th>Race mi</th><th>Split</th><th>Pace</th></tr>${sp.map(x => `<tr><td>${esc(x.pt)}</td><td>${esc(dname(x.t)+' '+fmt(x.t))}</td><td>${fmtDur(x.el)}</td><td>${x.mi.toFixed(1)}</td><td>${fmtDur(x.split)}</td><td>${paceStr(x.pace)}</td></tr>`).join('')}</table>
+      <p class="mn">Earlier splits show only if this screen was open when they happened. The race data sheet keeps every split.</p>` : '<p class="mn">No timing mat crossings yet.</p>'}
+    <h4>Next aid stations <small>(estimates, not GPS)</small></h4>
+    ${up.length ? `<table class="mt"><tr><th>Station</th><th>ETA</th><th>In</th></tr>${up.map(u => { const m = Math.round((u.eta - now)/60000);
+      return `<tr><td>${esc(AIDBY[u.st].name)}</td><td>${u.due ? `<b style="color:${u.late?'#ff8a80':'#f5d628'}">${u.late?'Late':'Due now'}</b>` : '~' + esc(dname(u.eta) + ' ' + fmt(u.eta))}</td><td>${u.due ? '-' : (m >= 60 ? Math.floor(m/60) + 'h ' + (m%60) + 'm' : m + ' min')}</td></tr>`; }).join('')}</table>` : `<p class="mn">${r.fin ? 'Finished.' : r.out ? 'Out of the race.' : '-'}</p>`}`;
+}
+function listHTML(s, g){
+  const now = nowT(), rc = RACES[s];
+  const rs = runners.filter(x => x.race===rc && (!g || x.g===g)).sort((a,b) => a.place - b.place);
+  const tabs = RACES.map(x => `<button class="tb ${x.s===s?'on':''}" data-list="${x.s}" style="--c:${x.color}">${esc(['100 Mi','100K','50 Mi','Marathon','Half'][x.s])}</button>`).join('')
+    + ['','M','F'].map(v => `<button class="tb g ${v===g?'on':''}" data-g="${v}">${v===''?'All':v==='M'?'Men':'Women'}</button>`).join('');
+  return `<div class="mh"><h2>Full rankings · <span style="color:${rc.color}">${esc(rc.name)}</span></h2><div class="tabs">${tabs}</div></div>
+    <div class="mscroll"><table class="mt full"><tr><th>#</th><th class="hm">G</th><th>Runner</th><th>Progress</th><th class="hm">Last seen</th><th>Next aid</th><th class="hm">Target</th></tr>
+    ${rs.map((x, i) => `<tr class="${x.out?'outr':''}"><td>${x.t || x.fin ? i+1 : '-'}</td><td class="hm">${esc(x.g || '')}</td>
+      <td><a class="rn" data-rid="${rid(x)}">${x.bib ? `<b class="bib" style="color:${rc.color}">#${esc(x.bib)}</b> ` : ''}${esc(x.name)}</a></td>
+      <td>${x.out ? `<span class="dnf">${esc(x.out)}</span>` : lbStatus(x, now)}</td><td class="hm">${x.t ? lbWhen(x, now) : ''}</td><td class="na">${x.fin || x.out ? '' : nextAidTxt(x, now)}</td><td class="hm">${x.tgt ? hmsStr(x.tgt) : ''}</td></tr>`).join('')}</table></div>
+    <p class="mn">Ranked by progress: finishers by time, then miles covered, then earliest crossing. Runners with no crossing yet are listed by target. Tap a name for splits and estimates.</p>`;
+}
+function drawModal(){
+  const m = document.getElementById('modal');
+  if(!MODAL){ m.hidden = true; return; }
+  const sc = m.querySelector('.mscroll'), top = sc ? sc.scrollTop : 0;
+  let html = '';
+  if(MODAL.kind === 'runner'){ const r = byRid(MODAL.id); html = r ? runnerHTML(r) : '<p class="mn">Runner not found.</p>'; }
+  else html = listHTML(MODAL.race, MODAL.g);
+  document.getElementById('mbody').innerHTML = html; m.hidden = false;
+  const sc2 = m.querySelector('.mscroll'); if(sc2 && MODAL.kind === 'list') sc2.scrollTop = top;
+}
+function openModal(x){ if(MODAL && MODAL.kind==='list' && x.kind==='runner') x.back = MODAL; MODAL = x; drawModal(); }
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-rid]'); if(a){ e.preventDefault(); openModal({kind:'runner', id:a.dataset.rid}); return; }
+  if(e.target.closest('#lbmore')){ openModal({kind:'list', race: focus < 0 ? 0 : focus, g:''}); return; }
+  const tl = e.target.closest('[data-list]'); if(tl && MODAL){ MODAL = {kind:'list', race:+tl.dataset.list, g: MODAL.g || ''}; drawModal(); return; }
+  const tg = e.target.closest('[data-g]'); if(tg && MODAL){ MODAL.g = tg.dataset.g; drawModal(); return; }
+  if(e.target.closest('.mx') || e.target.id === 'modal'){ MODAL = MODAL && MODAL.back ? MODAL.back : null; drawModal(); }
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && MODAL){ MODAL = MODAL.back || null; drawModal(); } });
+
 // ---- auto tour: All distances, then each race. Pauses while someone is searching. ----
 const STEPS = [0, 1, 2, 3, 4, 'A'], DWELL = 15000;
 let AIDVIEW = false;
@@ -741,7 +864,7 @@ function showStep(){
 }
 setInterval(() => {
   const fill = document.getElementById('barfill');
-  if(query || pinned){ fill.style.width = '0'; stepAt = Date.now(); return; }
+  if(query || pinned || MODAL){ fill.style.width = '0'; stepAt = Date.now(); return; }
   const p = (Date.now() - stepAt) / DWELL; fill.style.width = Math.min(100, p*100) + '%';
   if(p >= 1){ step = (step + 1) % STEPS.length; showStep(); }
 }, 200);
