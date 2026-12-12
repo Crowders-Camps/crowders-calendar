@@ -43,6 +43,7 @@ main{display:grid;grid-template-columns:2fr 1fr;gap:12px;min-height:0}
 #lb td.bib:nth-child(2){width:3.6em}
 #lb td.n{width:auto}
 #lb td.t,#lb td.na{font-size:.9em}
+#lb small.ls{color:var(--dim);font-size:.8em;white-space:nowrap}
 .right{display:grid;grid-template-rows:.8fr 1.2fr;gap:12px;min-height:0}
 table{width:100%;border-collapse:collapse;font-size:clamp(12px,1vw,17px)}
 td{padding:4px 8px;border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -154,6 +155,7 @@ td.na b{color:#fff}
   #lb td.t{display:none}
   #lb .crrow td{font-size:12px}
   #lb .crrow td.crs{display:none}
+  #lb .crrow td{white-space:normal}
   .right .ph small{display:none}
   .right section:first-child .ph small{display:inline}
   #lb td.n{max-width:0;width:36%}
@@ -302,7 +304,7 @@ async function load(){
     RACES.forEach((r,i) => {
       const list = res[i*2], st = res[i*2+1];
       stats[r.s] = st && st.Data && st.Data[0] ? String(st.Data[0][2]) : '';
-      const rows = list.Data || [];
+      const rows = list.Data || []; const gen = Date.now() + Math.random();
       if(rows.length){
         // Live feed is the source of truth. Match each row to its UltraSignup entry for gender + target time.
         const byKey = new Map(r.ent.map(e => [e.k, e]));
@@ -312,7 +314,12 @@ async function load(){
           const e = byKey.get(nameKey(row[3])) || byShort.get(nm) || null;
           all.push({race:r, bib:String(row[0]), place:+row[2], name:nm, full:String(row[3]), g:e?e.g:'', tgt:e?e.t:0, tu:e?e.tu:0, ly:e?e.ly:0, prog:String(row[4]), fin:/^FINISHED/i.test(row[4]), out:((row.join(' ').match(/\b(DNF|DNS|DSQ|DQ)\b/i)||[])[1]||'').toUpperCase(),
             laps:(String(row[4]).match(/^(\d+)/)||[])[1]|0, pt:last?last.pt:'', t:last?last.t:null, raw:row[5], ent:!!e});
+          if(e) e._used = gen;
         }
+        // The feed only lists runners once they cross a mat. Keep everyone else on the board from the entrant list.
+        let p = rows.length;
+        [...r.ent].sort((a,b) => (a.t||9e9) - (b.t||9e9)).forEach(e => { if(e._used === gen) return;
+          all.push({race:r, bib:'', place:++p, name:e.n, g:e.g, tgt:e.t, tu:e.tu, ly:e.ly, prog:'', fin:false, laps:0, pt:'', t:null, raw:'', ent:true, pre:true}); });
       } else {
         // No timing yet: pre-load the entrant list, ordered by UltraSignup target.
         [...r.ent].sort((a,b) => (a.t||9e9) - (b.t||9e9)).forEach((e,j) => all.push({race:r, bib:'', place:j+1, name:e.n, g:e.g, tgt:e.t, tu:e.tu, ly:e.ly,
@@ -690,14 +697,14 @@ function drawLB(){
     const crMi = Math.max(0, Math.min(r.dist, r.dist * sec / crS));
     const crState = sec <= 0 ? 'Start ' + fmt(r.start) : (sec >= crS ? 'Finished ' + cr[1] : `~mi ${crMi.toFixed(1)}`);
     const gapTxt = lg ? `Leader ${lg.proj ? '~' : ''}${fmtGap(lg.g)}` : 'Leader -';
-    const crRow = `<tr class="crrow"><td>&#9671;</td><td colspan="2">Record · ${esc(cr[0])} ${esc(cr[2])} <b>${esc(cr[1])}</b></td>
-      <td class="crs">${esc(crState)}</td><td colspan="2" style="color:${!lg ? '#888' : (lg.g <= 0 ? '#7CFC9A' : '#ff8a80')};font-weight:800">${esc(gapTxt)}</td></tr>`;
+    const crRow = `<tr class="crrow"><td>&#9671;</td><td>Record · ${esc(cr[0])} ${esc(cr[2])} <b>${esc(cr[1])}</b></td>
+      <td class="crs">${esc(crState)}</td><td style="color:${!lg ? '#888' : (lg.g <= 0 ? '#7CFC9A' : '#ff8a80')};font-weight:800">${esc(gapTxt)}</td></tr>`;
     html += `<tr class="grp"><td colspan="6">${label} · TOP 5${lead && lead.pre ? ' <small>by target (UltraSignup + 2025) · ~ = projected</small>' : ''}</td></tr>`;
     let put = false;
     rs.forEach((x, k) => {
       const gx = gapVs(x, crS);
       if(!put && (!gx || gx.g > 0)){ html += crRow; put = true; }
-      html += `<tr><td class="bib" style="color:${r.color}">${k+1}</td>${x.bib ? `<td class="bib">#${esc(x.bib)}</td><td class="n">${esc(x.name)}</td>` : `<td class="n" colspan="2">${esc(x.name)}</td>`}<td>${lbStatus(x, now)}</td><td class="t">${lbWhen(x, now)}</td><td class="na">${nextAidTxt(x, now)}</td></tr>`;
+      html += `<tr><td class="bib" style="color:${r.color}">${k+1}</td><td class="n">${x.bib ? `<b class="bib">#${esc(x.bib)}</b> ` : ''}${esc(x.name)}</td><td>${lbStatus(x, now)}${x.t ? ` <small class="ls">${lbWhen(x, now)}</small>` : ''}</td><td class="na">${nextAidTxt(x, now)}</td></tr>`;
     });
     if(!put) html += crRow;
   }
