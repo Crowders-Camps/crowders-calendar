@@ -394,8 +394,8 @@ function doneAt(r){
   const L = C.L, B = C.boulders;
   let done = r.pt==='B' ? r.laps*L + B : r.laps*L;
   const elapsed = (r.t - r.race.start) / 60000;
-  // Lap count may already include the loop in progress: if the implied pace beats 90% of record pace, drop a loop.
-  const minPace = 0.9 * Math.min(hms(r.race.cr.m[1]), hms(r.race.cr.w[1])) / 60 / r.race.dist;
+  // Live feed confirmed: laps = completed loops (first Boulders pass shows 0 / 4). Only drop a loop if the implied pace is impossible (< 7 min/mi).
+  const minPace = 7;
   if(r.pt==='B' && r.laps > 0 && elapsed / done < minPace) done = (r.laps-1)*L + B;
   return {done, elapsed};
 }
