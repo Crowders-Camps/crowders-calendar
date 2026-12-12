@@ -90,6 +90,60 @@ footer{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .cuth{font-weight:800;color:#ff5a4e;font-size:clamp(13px,1vw,17px)}
 .steps{flex-wrap:nowrap}.steps span{white-space:nowrap}
 .ph{gap:12px}.ph>*:first-child{white-space:nowrap}
+/* ---- Phones: stack everything, page scrolls. The big-screen layout above is untouched. ---- */
+.tapnote{display:none}
+@media (max-width: 820px){
+  html,body{overflow:auto;height:auto}
+  .app{height:auto;display:flex;flex-direction:column;gap:10px;padding:8px}
+  header{flex-wrap:wrap;gap:8px 10px;padding-bottom:8px}
+  header h1{font-size:22px;flex:1 1 auto}
+  header>div:last-child{text-align:right}
+  .clock{font-size:20px}.upd{font-size:11px}
+  .live,.demo{font-size:11px}
+  header .sp{order:5;flex:1 1 100%}
+  .steps{overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .steps span{font-size:13px;padding:4px 12px;cursor:pointer}
+  .bar{display:none}
+  #q{order:6;flex:1 1 100%;width:auto;font-size:16px;padding:9px 12px}
+  .tapnote{display:block;order:7;flex:1 1 100%;color:var(--dim);font-size:11px;margin-top:-4px}
+  main{display:flex;flex-direction:column;gap:10px}
+  .ph{flex-wrap:wrap;font-size:15px}
+  #key{font-size:11px;line-height:1.5}
+  .est-note{font-size:11.5px}
+  .maprow{flex-direction:column;padding:0 6px 8px}
+  .maprow>div{width:100%;aspect-ratio:1.37}
+  .maprow svg{height:auto;width:100%}
+  #map .hubt{font-size:44px;stroke-width:8}
+  #map .hubs{display:none}
+  #map .aidt{font-size:36px;stroke-width:7}
+  #map .ghostt{font-size:34px;stroke-width:7}
+  #map .rtag{display:none}
+  #dotsg circle{r:13px;stroke-width:2.5px}
+  #dotsg circle.hit{r:24px;stroke-width:6px}
+  #wait{width:86%;padding:10px 14px}
+  #wait b{font-size:20px}#wait span{font-size:12px}
+  #cuts{width:100%;display:flex;flex-direction:column;gap:6px}
+  #cuts .cuth{font-size:14px}
+  .cr{grid-template-columns:1fr auto;font-size:13px}
+  .cr small{grid-column:auto;margin:0}
+  #hl{position:static;max-width:none;margin:0 6px 8px;font-size:14px}
+  .right{display:flex;flex-direction:column;gap:10px}
+  .right section:last-child{order:-1}
+  table{font-size:13.5px}
+  td{padding:5px 6px}
+  #feed td:nth-child(5){display:none}
+  #feed tr:nth-child(n+9){display:none}
+  #lb td.t{display:none}
+  #lb .crrow td{font-size:12px}
+  #lb .crrow td.crs{display:none}
+  .right .ph small{display:none}
+  .right section:first-child .ph small{display:inline}
+  #lb td.n{width:auto}
+  footer{grid-template-columns:1fr;gap:8px}
+  .card{font-size:13px}
+  .card h3{font-size:17px}
+  .card .lead{white-space:normal}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -101,6 +155,7 @@ footer{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
   <div class="demo" id="demo">DEMO DATA</div>
   <div class="sp"><div class="steps" id="steps"></div><div class="bar"><i id="barfill"></i></div></div>
   <input id="q" placeholder="Find bib or name" aria-label="Find a runner by bib or name">
+  <div class="tapnote">Tap a race to switch</div>
   <div><div class="clock" id="clock">--:--</div><div class="upd" id="upd">Loading…</div></div>
 </header>
 <main>
@@ -163,7 +218,7 @@ el('polyline',{points:pl,fill:'none',stroke:'#fff','stroke-width':6,'stroke-line
 el('polyline',{points:pl,fill:'none',stroke:'#ff6a00','stroke-width':3.5,'stroke-linejoin':'round'});
 for(const k of ['Wolfs Den','161']){ const [x,y] = C.marks[k];
   el('circle',{cx:x,cy:y,r:8,fill:'#fff',stroke:'#000','stroke-width':2});
-  const t = el('text',{x:x+14,y:y+6,fill:'#fff','font-size':20,'font-weight':600,'paint-order':'stroke',stroke:'#000','stroke-width':4}); t.textContent = k + ' Aid'; }
+  const t = el('text',{class:'aidt',x:x+14,y:y+6,fill:'#fff','font-size':20,'font-weight':600,'paint-order':'stroke',stroke:'#000','stroke-width':4}); t.textContent = k + ' Aid'; }
 // Cutoffs from the Nov 2026 Runners' Manual
 const CUTBOX = [];
 const CUTG = [];
@@ -181,9 +236,9 @@ for(const [k,key,dx,anchor] of [['Crowders Ridge','SF',-22,'end'],['Boulders','B
   const [x,y] = C.marks[k];
   el('circle',{cx:x,cy:y,r:17,fill:'#f5d628',stroke:'#000','stroke-width':3});
   const g = el('g',{});
-  const t1 = el('text',{x:x+dx,y:y-4,'text-anchor':anchor,fill:'#f5d628','font-size':24,'font-weight':800,'paint-order':'stroke',stroke:'#000','stroke-width':5},g);
+  const t1 = el('text',{class:'hubt',x:x+dx,y:y-4,'text-anchor':anchor,fill:'#f5d628','font-size':24,'font-weight':800,'paint-order':'stroke',stroke:'#000','stroke-width':5},g);
   t1.textContent = key==='SF' ? 'START / FINISH · CROWDERS RIDGE' : 'BOULDERS (turnaround)';
-  const t2 = el('text',{x:x+dx,y:y+22,'text-anchor':anchor,fill:'#fff','font-size':19,'font-weight':600,'paint-order':'stroke',stroke:'#000','stroke-width':4},g);
+  const t2 = el('text',{class:'hubs',x:x+dx,y:y+22,'text-anchor':anchor,fill:'#fff','font-size':19,'font-weight':600,'paint-order':'stroke',stroke:'#000','stroke-width':4},g);
   hubs[key] = t2;
 }
 function posXY(mile){
@@ -321,7 +376,7 @@ function render(){
     const [x,y] = posXY(e.mile); const j = ((i*37)%11 - 5);
     const inFocus = focus < 0 || r.race === RACES[focus];
     if(inFocus && r.place <= (focus < 0 ? 3 : 6)) lead.push({r, x:x+j, y:y-j*.6, due:e.due});
-    el('circle',{cx:x+j,cy:y-j*.6,r:match?13:(inFocus&&focus>=0?8:6.5),fill:r.race.color,stroke:match?'#fff':(e.due?'#f5d628':'#000'),'stroke-width':match?4:(e.due?3:1.5),opacity:match?1:(q?.35:(inFocus?.95:.12))}, dots);
+    el('circle',{class:match?'hit':'',cx:x+j,cy:y-j*.6,r:match?13:(inFocus&&focus>=0?8:6.5),fill:r.race.color,stroke:match?'#fff':(e.due?'#f5d628':'#000'),'stroke-width':match?4:(e.due?3:1.5),opacity:match?1:(q?.35:(inFocus?.95:.12))}, dots);
   });
   drawTags(lead); drawCuts(now); drawGhost(now);
   const hl = document.getElementById('hl');
@@ -381,12 +436,12 @@ function drawTags(list){
       if(c >= 24 && c <= C.H-12) ty = c;
     }
     placed.push({x0, x1, y0:ty-18, y1:ty+8});
-    el('line',{x1:it.x,y1:it.y,x2:tx,y2:ty-5,stroke:it.r.race.color,'stroke-width':2}, tags);
-    const txt = el('text',{x:tx+side*4,y:ty,'text-anchor':side>0?'start':'end',fill:'#fff','font-size':18,'font-weight':700,'paint-order':'stroke',stroke:'#000','stroke-width':4}, tags);
+    el('line',{class:'rtag',x1:it.x,y1:it.y,x2:tx,y2:ty-5,stroke:it.r.race.color,'stroke-width':2}, tags);
+    const txt = el('text',{class:'rtag',x:tx+side*4,y:ty,'text-anchor':side>0?'start':'end',fill:'#fff','font-size':18,'font-weight':700,'paint-order':'stroke',stroke:'#000','stroke-width':4}, tags);
     txt.innerHTML = `<tspan fill="${it.r.race.color}">${RSHORT[RACES.indexOf(it.r.race)]} ${ORD[it.r.place-1] || it.r.place+'th'}</tspan> ${it.r.bib ? '#' + esc(it.r.bib) : esc(it.r.name)}${it.due?' (due)':''}`;
     if(it.r.place===1){
       const bb = txt.getBBox(); const cx = side>0 ? bb.x + bb.width + 16 : bb.x - 16, cy = ty - 7;
-      el('path',{d:`M${cx-11},${cy+7} L${cx-11},${cy-5} L${cx-5},${cy+1} L${cx},${cy-9} L${cx+5},${cy+1} L${cx+11},${cy-5} L${cx+11},${cy+7} Z`,fill:'#f5d628',stroke:'#000','stroke-width':2}, tags);
+      el('path',{d:`M${cx-11},${cy+7} L${cx-11},${cy-5} L${cx-5},${cy+1} L${cx},${cy-9} L${cx+5},${cy+1} L${cx+11},${cy-5} L${cx+11},${cy+7} Z`,fill:'#f5d628',stroke:'#000','stroke-width':2,class:'rtag'}, tags);
     }
   }
 }
@@ -409,7 +464,7 @@ function drawGhost(now){
   el('path',{d:`M${x},${y-15} L${x+15},${y} L${x},${y+15} L${x-15},${y} Z`,fill:'none',stroke:r.color,'stroke-width':4}, tags);
   el('path',{d:`M${x},${y-15} L${x+15},${y} L${x},${y+15} L${x-15},${y} Z`,fill:'none',stroke:'#fff','stroke-width':1.5,'stroke-dasharray':'3 3'}, tags);
   const nearR = x > C.W - 260;
-  const tt = el('text',{x:nearR?x-20:x+20,y:y+30,'text-anchor':nearR?'end':'start',fill:r.color,'font-size':17,'font-weight':800,'paint-order':'stroke',stroke:'#000','stroke-width':4}, tags); tt.textContent = lab;
+  const tt = el('text',{class:'ghostt',x:nearR?x-20:x+20,y:y+30,'text-anchor':nearR?'end':'start',fill:r.color,'font-size':17,'font-weight':800,'paint-order':'stroke',stroke:'#000','stroke-width':4}, tags); tt.textContent = lab;
 }
 function drawCuts(now){
   const show = CUTLIST.filter(c => focus < 0 || c[0] === focus);
@@ -454,7 +509,7 @@ function drawLB(){
     const crState = sec <= 0 ? 'Start ' + fmt(r.start) : (sec >= crS ? 'Finished ' + cr[1] : `~mi ${crMi.toFixed(1)}`);
     const gapTxt = lg ? `Leader ${lg.proj ? '~' : ''}${fmtGap(lg.g)}` : 'Leader -';
     const crRow = `<tr class="crrow"><td>&#9671;</td><td colspan="2">Record · ${esc(cr[0])} ${esc(cr[2])} <b>${esc(cr[1])}</b></td>
-      <td>${esc(crState)}</td><td style="color:${!lg ? '#888' : (lg.g <= 0 ? '#7CFC9A' : '#ff8a80')};font-weight:800">${esc(gapTxt)}</td></tr>`;
+      <td class="crs">${esc(crState)}</td><td style="color:${!lg ? '#888' : (lg.g <= 0 ? '#7CFC9A' : '#ff8a80')};font-weight:800">${esc(gapTxt)}</td></tr>`;
     html += `<tr class="grp"><td colspan="5">${label} · TOP 5${lead && lead.pre ? ' <small>by UltraSignup target · ~ = projected</small>' : ''}</td></tr>`;
     let put = false;
     rs.forEach((x, k) => {
@@ -471,6 +526,10 @@ const STEPS = [0, 1, 2, 3, 4], DWELL = 15000;
 let step = 0, focus = 0, stepAt = Date.now();
 const stepsEl = document.getElementById('steps');
 stepsEl.innerHTML = STEPS.map(s => `<span style="--c:${s<0?'#f4f4f4':RACES[s].color}">${s<0?'All':RACES[s].name}</span>`).join('');
+const PHONE = matchMedia('(max-width: 820px)');
+let pinned = PHONE.matches;
+stepsEl.addEventListener('click', e => { const i = [...stepsEl.children].indexOf(e.target.closest('span')); if(i < 0) return;
+  step = i; pinned = true; showStep(); });
 function showStep(){
   focus = STEPS[step]; stepAt = Date.now();
   [...stepsEl.children].forEach((e,i) => e.classList.toggle('on', i===step));
@@ -480,7 +539,7 @@ function showStep(){
 }
 setInterval(() => {
   const fill = document.getElementById('barfill');
-  if(query){ fill.style.width = '0'; stepAt = Date.now(); return; }
+  if(query || pinned){ fill.style.width = '0'; stepAt = Date.now(); return; }
   const p = (Date.now() - stepAt) / DWELL; fill.style.width = Math.min(100, p*100) + '%';
   if(p >= 1){ step = (step + 1) % STEPS.length; showStep(); }
 }, 200);
