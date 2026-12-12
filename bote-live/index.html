@@ -125,6 +125,7 @@ table.mt tr.outr td{opacity:.55}
 .tb.g{--c:#f4f4f4}
 .mscroll{max-height:60vh;overflow:auto}
 table.full th{position:sticky;top:0;background:#161616}
+.steps span.off{opacity:.35;text-decoration:line-through}
 #wait{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:6px;background:rgba(10,10,10,.85);border:2px solid var(--org,#ff6a00);border-radius:14px;padding:18px 30px;text-align:center}
 #wait b{font-size:clamp(20px,2vw,34px);color:#ff6a00}
 #wait span{color:#bbb;font-size:clamp(12px,1vw,17px)}
@@ -844,6 +845,22 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape' && MODAL){ MOD
 
 // ---- auto tour: All distances, then each race. Pauses while someone is searching. ----
 const STEPS = [0, 1, 2, 3, 4, 'A'], DWELL = 15000;
+// Races left out of the auto tour: finished races (nobody left on course) skip on their own;
+// double-click a race button to take it out or put it back (saved on this screen); ?skip=half,marathon also works.
+const SKIPKEY = 'bote2026-skip', SKIPNAMES = {'100m':0,'100mi':0,'100k':1,'50m':2,'50mi':2,'marathon':3,'half':4};
+let SKIP = new Set(); try{ JSON.parse(localStorage.getItem(SKIPKEY) || '[]').forEach(x => SKIP.add(x)); }catch(e){}
+(new URLSearchParams(location.search).get('skip') || '').toLowerCase().split(',').forEach(x => { if(x in SKIPNAMES) SKIP.add(SKIPNAMES[x]); });
+function raceDone(s){
+  const rc = RACES[s]; if(!rc || nowT() < new Date(rc.start.getTime() + 2*3600e3)) return false;
+  const rs = runners.filter(r => r.race === rc);
+  return rs.some(r => r.fin) && !rs.some(r => r.t && !r.fin && !r.out);
+}
+function skipped(s){ return s !== 'A' && (SKIP.has(s) || raceDone(s)); }
+function markSkips(){ [...document.getElementById('steps').children].forEach((el, i) => { const s = STEPS[i]; el.classList.toggle('off', skipped(s));
+  el.title = s === 'A' ? '' : (SKIP.has(s) ? 'Out of the rotation. Double-click to put it back.' : raceDone(s) ? 'Race done: skipped in the rotation.' : 'Double-click to take it out of the rotation.'); }); }
+document.getElementById('steps').addEventListener('dblclick', e => { const i = [...document.getElementById('steps').children].indexOf(e.target.closest('span')); const s = STEPS[i]; if(i < 0 || s === 'A') return;
+  SKIP.has(s) ? SKIP.delete(s) : SKIP.add(s); try{ localStorage.setItem(SKIPKEY, JSON.stringify([...SKIP])); }catch(err){} markSkips(); });
+setInterval(markSkips, 5000);
 let AIDVIEW = false;
 let step = 0, focus = 0, stepAt = Date.now();
 const stepsEl = document.getElementById('steps');
@@ -866,7 +883,7 @@ setInterval(() => {
   const fill = document.getElementById('barfill');
   if(query || pinned || MODAL){ fill.style.width = '0'; stepAt = Date.now(); return; }
   const p = (Date.now() - stepAt) / DWELL; fill.style.width = Math.min(100, p*100) + '%';
-  if(p >= 1){ step = (step + 1) % STEPS.length; showStep(); }
+  if(p >= 1){ let n = step; for(let i = 0; i < STEPS.length; i++){ n = (n + 1) % STEPS.length; if(!skipped(STEPS[n])) break; } step = n; showStep(); }
 }, 200);
 showStep();
 setInterval(() => { document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); }, 1000);
