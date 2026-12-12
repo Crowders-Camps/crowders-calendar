@@ -156,7 +156,13 @@ td.na b{color:#fff}
   #lb .crrow td.crs{display:none}
   .right .ph small{display:none}
   .right section:first-child .ph small{display:inline}
-  #lb td.n{width:auto}
+  #lb td.n{max-width:0;width:36%}
+  #lb .tl, #lb td small{display:none}
+  #lb td{padding:5px 4px}
+  #lb td.na{font-size:12.5px;text-align:right}
+  #lb .grp td{white-space:normal}
+  #lb .grp td small{display:inline}
+  #feed td.na{font-size:12.5px}
   footer, body.aidview footer{grid-template-columns:1fr;gap:8px}
   svg.mini{height:170px}
   #feed td:nth-child(5){display:none}
@@ -614,7 +620,7 @@ function gapVs(x, crS){
 function lbStatus(x, now){
   if(x.fin) return `<span class="fin">${esc(x.prog.replace('FINISHED','Finished'))}</span>`;
   if(x.t) return esc(x.prog.replace(' / ','/').replace(' LAPS',''));
-  if(now < x.race.start) return x.tgt ? 'Target ' + esc(hmsStr(x.tgt)) : 'No target';
+  if(now < x.race.start) return x.tgt ? '<span class="tl">Target </span>' + esc(hmsStr(x.tgt)) : 'No target';
   const e = est(x, now); return e ? `~mi ${e.total.toFixed(1)} <small>est.</small>` : '';
 }
 function lbWhen(x, now){
