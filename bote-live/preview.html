@@ -316,8 +316,16 @@ async function load(){
             laps:(String(row[4]).match(/^(\d+)/)||[])[1]|0, pt:last?last.pt:'', t:last?last.t:null, raw:row[5], ent:!!e});
           if(e) e._used = gen;
         }
-        // The feed only lists runners once they cross a mat. Keep everyone else on the board from the entrant list.
-        let p = rows.length;
+        // RaceResult's live rank is not reliable (it has put the most recent crosser first), so rank by progress ourselves:
+        // finishers by finish time, then most miles covered, then earliest crossing at that point. Dropped runners last.
+        const mine = all.filter(x => x.race === r);
+        const key = x => { if(x.out) return [3, 0, 0];
+          if(x.fin){ const m = x.prog.match(/(\d+:\d{2}:\d{2})/); return [0, m ? hms(m[1]) : 9e9, 0]; }
+          if(!x.t) return [2, 0, 0];
+          return [1, -doneAt(x).done, x.t.getTime()]; };
+        mine.sort((a, b) => { const ka = key(a), kb = key(b); return ka[0]-kb[0] || ka[1]-kb[1] || ka[2]-kb[2]; });
+        mine.forEach((x, i) => x.place = i + 1);
+        let p = mine.length;
         [...r.ent].sort((a,b) => (a.t||9e9) - (b.t||9e9)).forEach(e => { if(e._used === gen) return;
           all.push({race:r, bib:'', place:++p, name:e.n, g:e.g, tgt:e.t, tu:e.tu, ly:e.ly, prog:'', fin:false, laps:0, pt:'', t:null, raw:'', ent:true, pre:true}); });
       } else {
@@ -540,7 +548,7 @@ function render(){
     const k = r.bib + '|' + r.raw; const isNew = !first && !seen.has(k); seen.add(k);
     return `<tr class="${isNew?'new':''}"><td class="t">${esc(fmt(r.t))}</td><td><span class="pt ${r.pt==='B'?'b':''}">${r.pt==='B'?'BOULDERS':'RIDGE'}</span></td>
       <td class="bib" style="color:${r.race.color}">#${esc(r.bib)}</td><td class="n">${esc(r.name)}</td>
-      <td class="${r.fin?'fin':'t'}">${r.out ? `<span class="dnf">${esc(r.out)}</span> ` : ''}${esc(r.prog.replace(' LAPS',' laps'))}</td>
+      <td class="${r.fin?'fin':'t'}">${r.out ? `<span class="dnf">${esc(r.out)}</span> ` : ''}${esc(r.prog.replace(' / ','/').replace(' LAPS','').replace('FINISHED','Fin'))}</td>
       <td class="na">${r.fin || r.out ? '' : nextAidTxt(r, now)}</td></tr>`;
   }).join('');
   runners.forEach(r => seen.add(r.bib + '|' + r.raw)); first = false;
