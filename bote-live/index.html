@@ -180,8 +180,9 @@ const DAY = {SAT: [2026,11,12], SUN: [2026,11,13], MON: [2026,11,14], FRI: [2026
 const at = (d,h,m) => new Date(DAY[d][0],DAY[d][1],DAY[d][2],h,m);
 const RACES = [
   {s:0,name:'100 Miler',color:'#ff6a00',start:at('SAT',8,0),laps:4,pace:16,dist:101,cr:{m:['Chris M.','20:17:18',"'24"],w:['Mo R.','20:27:39',"'24"]},
-   cuts:[['Boulders (loop 4)',at('SUN',11,0)],['161 (loop 4)',at('SUN',14,30)],['Wolfs Den (loop 4)',at('SUN',16,0)],['Finish, Crowders Ridge',at('SUN',18,0)]]},
-  {s:1,name:'100K',color:'#f5d628',start:at('SAT',8,10),laps:3,pace:15,dist:67.35,cr:{m:['Andrew B.','11:29:23',"'24"],w:['Amy R.','12:36:50',"'24"]},cuts:[['Finish',at('SUN',14,0)]]},
+   last:{turn:10.3, back:16.5, at:'161'}, // loop 4: out to 161, turn around, back via Wolfs Den to the finish. No Boulders.
+   cuts:[['Boulders (loop 3, last pass)',at('SUN',11,0)],['161 turnaround (loop 4)',at('SUN',14,30)],['Wolfs Den (loop 4)',at('SUN',16,0)],['Finish, Crowders Ridge',at('SUN',18,0)]]},
+  {s:1,name:'100K',color:'#f5d628',start:at('SAT',8,10),laps:3,pace:15,dist:67.35,last:{turn:5.4, back:21.3, at:'Wolfs Den'},cr:{m:['Andrew B.','11:29:23',"'24"],w:['Amy R.','12:36:50',"'24"]},cuts:[['Finish',at('SUN',14,0)]]},
   {s:2,name:'50 Miler',color:'#3dce72',start:at('SAT',8,10),laps:2,pace:14,dist:53.79,cr:{m:['Nathaniel B.','8:15:11',"'25"],w:['Micah H.','10:10:32',"'22"]},cuts:[['Finish',at('SUN',14,0)]]},
   {s:3,name:'Marathon',color:'#3a96ff',start:at('SAT',8,20),laps:1,pace:13,dist:26.8,cr:{m:['Joseph M.','3:59:47',"'25"],w:['Laura M.','4:18:42',"'24"]},cuts:[['Finish',at('SAT',18,0)]]},
   {s:4,name:'Half Marathon',color:'#d08cff',start:at('SAT',8,30),laps:1,pace:12,dist:13.4,cr:{m:['Mitchell V.','1:56:42',"'25"],w:['Rachel L.','2:11:17',"'25"]},half:true,cuts:[]}
@@ -319,6 +320,14 @@ function tgtPace(r){
   const m = race.med[r.g] || race.med.M || race.med.F;
   return m ? m * 1.1 / 60 / race.dist : race.pace;
 }
+const lastLen = race => race.last.turn + (C.L - race.last.back);
+const loopPos = (race, lapIdx, m) => (race.last && lapIdx === race.laps-1) ? (m <= race.last.turn ? m : race.last.back + (m - race.last.turn)) : m;
+function racePos(race, d){ // race mile -> track mile, honoring the short final loop
+  if(race.half) return Math.min(d, C.boulders);
+  const lap = Math.min(race.laps-1, Math.floor(d / C.L)), m = d - lap*C.L;
+  const len = (race.last && lap === race.laps-1) ? lastLen(race) : C.L;
+  return loopPos(race, lap, Math.min(m, len));
+}
 function shapeF(race, lapIdx){ const s = SHAPE[race.half ? 1 : race.laps] || [1]; return s[Math.min(lapIdx, s.length-1)]; }
 function shapeMean(race, miles){ // average shape factor over the first `miles` of the race
   const L = C.L; let acc = 0, m = 0, k = 0;
@@ -340,12 +349,18 @@ function est(r, now){
     base = w * own + (1 - w) * tp; src = 'own pace + target';
   }
   const lapIdx = Math.floor((done + 0.01) / L), pace = Math.min(40, Math.max(6, base * shapeF(race, lapIdx)));
-  const nextAt = from === B ? L : B;
   const ran = Math.max(0, (now - t0) / 60000 / pace);
+  if(race.last && from === 0 && lapIdx === race.laps-1){
+    // Short final loop: out to the turnaround and back to the finish. Next timing spot is the finish.
+    const len = lastLen(race), m = Math.min(ran, len - 0.15);
+    return {mile: loopPos(race, lapIdx, m), pace, src, due: ran >= len, eta: new Date(t0.getTime() + len*pace*60000),
+      next: 'Crowders Ridge (finish)', nextPt:'SF', total: done + m, turn: race.last.at};
+  }
+  const nextAt = from === B ? L : B;
   const due = ran >= (nextAt - from);
   const mile = from + Math.min(ran, nextAt - from - 0.15);
   const eta = new Date(t0.getTime() + (nextAt - from) * pace * 60000);
-  return {mile, pace, src, due, eta, next: from === B ? 'Crowders Ridge' : (race.half ? 'Boulders (finish)' : 'Boulders'), total: done + (mile - from)};
+  return {mile, pace, src, due, eta, next: from === B ? 'Crowders Ridge' : (race.half ? 'Boulders (finish)' : 'Boulders'), nextPt: from === B ? 'SF' : 'B', total: done + (mile - from)};
 }
 const hmsStr = s => Math.floor(s/3600) + ':' + String(Math.floor(s%3600/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
 const mmss = p => Math.floor(p) + ':' + String(Math.round((p%1)*60)).padStart(2,'0');
@@ -359,7 +374,7 @@ function render(){
   // hubs
   for(const key of ['SF','B']){
     const here = runners.filter(r => !r.fin && r.pt===key).length;
-    const dueHere = runners.filter(r => { if(r.fin || r.pt===key || (r.race.half && r.pt==='B') || (!r.t && key==='SF')) return false; const e = est(r, now); return e && e.due; }).length;
+    const dueHere = runners.filter(r => { if(r.fin || (r.race.half && r.pt==='B')) return false; const e = est(r, now); return e && e.due && e.nextPt===key; }).length;
     const lastR = runners.filter(r => r.pt===key && r.t).sort((a,b) => b.t-a.t)[0];
     hubs[key].textContent = !window.__hasTiming ? (key==='SF' ? 'Start line · positions estimated from UltraSignup targets' : 'First timing spot')
       : `${here} last seen here · ${dueHere} due` + (lastR ? ` · latest #${lastR.bib} ${fmt(lastR.t)}` : '');
@@ -448,7 +463,7 @@ function drawTags(list){
 document.getElementById('key').innerHTML = RACES.map(r => `<span style="color:${r.color};font-weight:700">● ${r.name}</span>`).join(' &nbsp; ') + ' &nbsp; <span>Crown = leader · yellow ring = due · &#9671; = record pace</span>';
 // Cutoffs from the Nov 2026 Runners' Manual, listed beside the map
 const CUTLIST = [
-  [0, [['Boulders (loop 4)', at('SUN',11,0)], ['161, inbound (loop 4)', at('SUN',14,30)], ['Wolfs Den (loop 4)', at('SUN',16,0)], ['Crowders Ridge, final', at('SUN',18,0)]]],
+  [0, [['Boulders (loop 3, last pass)', at('SUN',11,0)], ['161 turnaround (loop 4) · no timing mat', at('SUN',14,30)], ['Wolfs Den (loop 4)', at('SUN',16,0)], ['Crowders Ridge, final', at('SUN',18,0)]]],
   [1, [['Crowders Ridge, final', at('SUN',14,0)]]],
   [2, [['Crowders Ridge, final', at('SUN',14,0)]]],
   [3, [['Crowders Ridge, final', at('SAT',18,0)]]],
@@ -460,7 +475,7 @@ function drawGhost(now){
   if(sec <= 0) return;
   let lab, x, y;
   if(sec >= cr){ [x,y] = C.marks[r.half ? 'Boulders' : 'Crowders Ridge']; lab = 'Record pace: finished'; }
-  else { const d = r.dist * sec / cr; let m = d % C.L; if(r.half) m = Math.min(d, C.boulders); [x,y] = posXY(m); lab = 'Record pace'; }
+  else { const d = r.dist * sec / cr; [x,y] = posXY(racePos(r, d)); lab = 'Record pace'; }
   el('path',{d:`M${x},${y-15} L${x+15},${y} L${x},${y+15} L${x-15},${y} Z`,fill:'none',stroke:r.color,'stroke-width':4}, tags);
   el('path',{d:`M${x},${y-15} L${x+15},${y} L${x},${y+15} L${x-15},${y} Z`,fill:'none',stroke:'#fff','stroke-width':1.5,'stroke-dasharray':'3 3'}, tags);
   const nearR = x > C.W - 260;
