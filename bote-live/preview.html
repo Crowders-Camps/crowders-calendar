@@ -337,9 +337,16 @@ async function load(){
   try{
     const res = await Promise.all(RACES.flatMap(r => [getJSON(`${API}&screen=${r.s}&index=5`), getJSON(`${API}&screen=${r.s}&index=6`)]));
     const all = [];
+    // Which race list each bib is in right now (a runner who drops down moves to another race's list).
+    const bibRace = new Map();
+    RACES.forEach((r,i) => (res[i*2].Data || []).forEach(row => bibRace.set(String(row[0]), r.s)));
     RACES.forEach((r,i) => {
       const list = res[i*2], st = res[i*2+1];
       stats[r.s] = st && st.Data && st.Data[0] ? String(st.Data[0][2]) : '';
+      // RaceResult takes dropped runners off the list. Its own counts still show them: started - on course - finished.
+      { const m = stats[r.s].match(/(\d+)\s*STARTED\D+(\d+)\s*ON COURSE\D+(\d+)\s*FINISHED/i);
+        r.dropped = m ? Math.max(0, +m[1] - +m[2] - +m[3]) : 0;
+        if(r.dropped) stats[r.s] += ` · ${r.dropped} DROPPED`; }
       const rows = list.Data || []; const gen = Date.now() + Math.random();
       if(rows.length){
         // Live feed is the source of truth. Match each row to its UltraSignup entry for gender + target time.
@@ -351,7 +358,17 @@ async function load(){
           all.push({race:r, bib:String(row[0]), place:+row[2], name:nm, full:String(row[3]), g:e?e.g:'', tgt:e?e.t:0, tu:e?e.tu:0, ly:e?e.ly:0, prog:String(row[4]), fin:/^FINISHED/i.test(row[4]), out:((row.join(' ').match(/\b(DNF|DNS|DSQ|DQ)\b/i)||[])[1]||'').toUpperCase(),
             laps:(String(row[4]).match(/^(\d+)/)||[])[1]|0, pt:last?last.pt:'', t:last?last.t:null, raw:row[5], ent:!!e});
           if(e) e._used = gen;
+          const was = SEENMEM.get(String(row[0]));
+          if(was && was.s !== r.s) all[all.length-1].from = RACES[was.s].name;
+          if(last) SEENMEM.set(String(row[0]), {s:r.s, full:String(row[3]), prog:String(row[4]), pt:last.pt, t:last.t, raw:String(row[5])});
         }
+        // Runners we saw earlier who are now off every list = dropped (DNF). Keep them, greyed out, with their last crossing.
+        SEENMEM.forEach((w, bib) => {
+          if(w.s !== r.s || bibRace.has(bib)) return;
+          const nm = short(w.full), e = r.ent.find(x => x.k === nameKey(w.full)) || null; if(e) e._used = gen;
+          all.push({race:r, bib, place:0, name:nm, full:w.full, g:e?e.g:'', tgt:e?e.t:0, tu:e?e.tu:0, ly:e?e.ly:0, prog:w.prog, fin:false, out:'DNF',
+            laps:(w.prog.match(/^(\d+)/)||[])[1]|0, pt:w.pt, t:w.t, raw:w.raw, ent:!!e, gone:true});
+        });
         // RaceResult's live rank is not reliable (it has put the most recent crosser first), so rank by progress ourselves:
         // finishers by finish time, then most miles covered, then earliest crossing at that point. Dropped runners last.
         const mine = all.filter(x => x.race === r);
@@ -363,7 +380,10 @@ async function load(){
         mine.forEach((x, i) => x.place = i + 1);
         let p = mine.length;
         [...r.ent].sort((a,b) => (a.t||9e9) - (b.t||9e9)).forEach(e => { if(e._used === gen) return;
-          all.push({race:r, bib:'', place:++p, name:e.n, g:e.g, tgt:e.t, tu:e.tu, ly:e.ly, prog:'', fin:false, laps:0, pt:'', t:null, raw:'', ent:true, pre:true}); });
+          const x = {race:r, bib:'', place:++p, name:e.n, g:e.g, tgt:e.t, tu:e.tu, ly:e.ly, prog:'', fin:false, laps:0, pt:'', t:null, raw:'', ent:true, pre:true};
+          // Long overdue at their first timing mat with no crossing: did not start, or dropped before it. No dot.
+          const ex = est(x, nowT()); if(ex && ex.late && ex.nextPt) x.out = 'NOT SEEN';
+          all.push(x); });
       } else {
         // No timing yet: pre-load the entrant list, ordered by UltraSignup target.
         [...r.ent].sort((a,b) => (a.t||9e9) - (b.t||9e9)).forEach((e,j) => all.push({race:r, bib:'', place:j+1, name:e.n, g:e.g, tgt:e.t, tu:e.tu, ly:e.ly,
@@ -532,6 +552,9 @@ function downloadSplits(){
   const blob = new Blob([rows.map(r => r.map(q).join(',')).join('\n')], {type:'text/csv'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'BotE 2026 splits.csv'; a.click();
 }
+const SEENMEM = new Map(); // bib -> last crossing we saw (seeded from this screen's split log)
+Object.values(SPLITS).sort((a,b) => a[4] < b[4] ? -1 : 1).forEach(s => { const rc = RACES.find(x => x.name === s[0]); if(!rc) return;
+  SEENMEM.set(String(s[1]), {s:rc.s, full:String(s[2]), prog:String(s[5]), pt: s[3]==='Boulders' ? 'B' : 'SF', t:new Date(s[4]), raw:''}); });
 function render(){
   const now = nowT();
   logSplits();
@@ -752,8 +775,8 @@ function drawLB(){
     });
     if(!put) html += crRow;
   }
-  const outs = runners.filter(x => x.race===r && x.out);
-  if(outs.length) html += `<tr class="grp"><td colspan="6">DROPPED · ${outs.length} <small>${esc(outs.slice(0,6).map(x => (x.bib ? '#' + x.bib + ' ' : '') + x.name + ' (' + x.out + ')').join(' · '))}${outs.length > 6 ? ' …' : ''}</small></td></tr>`;
+  const outs = runners.filter(x => x.race===r && x.out && x.out !== 'NOT SEEN');
+  if(outs.length || r.dropped) html += `<tr class="grp"><td colspan="6">DROPPED · ${Math.max(outs.length, r.dropped||0)} <small>${esc(outs.slice(0,6).map(x => (x.bib ? '#' + x.bib + ' ' : '') + x.name + ' (' + x.out + ')').join(' · '))}${outs.length > 6 ? ' …' : ''}</small></td></tr>`;
   lb.innerHTML = html;
 }
 
